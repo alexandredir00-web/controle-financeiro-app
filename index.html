@@ -5,249 +5,337 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Finanças 360º</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#2563eb" />
+  <meta name="theme-color" content="#1d4ed8" />
   <style>
     :root {
-      --bg-blue: #3b6ef6;
-      --bg-blue-dark: #254edb;
-      --card-blue: #2f5ee0;
-      --soft-panel: #dce6fc;
-      --white: #ffffff;
-      --text-dark: #0f172a;
-      --muted: #64748b;
-      --green: #16a34a;
-      --red: #dc2626;
+      --bg-top: #2563eb;
+      --bg-bottom: #0f172a;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-soft: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --green: #22c55e;
+      --red: #ef4444;
       --amber: #f59e0b;
+      --blue-pill: #3b82f6;
     }
 
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
     body {
       margin: 0;
-      background: #1e3a8a;
-      color: var(--white);
+      background: #090d16;
+      color: var(--text);
       display: flex;
       justify-content: center;
       min-height: 100vh;
     }
 
-    .phone-frame {
+    .app-shell {
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
-      background: linear-gradient(180deg, #4b7cf8 0%, var(--bg-blue) 45%, var(--bg-blue-dark) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e293b 34%, var(--bg-bottom) 100%);
+      position: relative;
     }
 
-    .content {
-      padding: 16px 16px 88px;
+    .main-area {
+      padding: 16px 16px 92px;
     }
 
-    .top-card {
-      background: var(--card-blue);
-      border-radius: 18px;
-      padding: 12px 16px;
+    .header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
     }
 
-    .user-info {
+    .brand-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.2);
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
       display: grid;
       place-items: center;
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
     }
 
-    .top-card small { display: block; opacity: 0.85; font-size: 0.78rem; }
-    .top-card strong { font-size: 1rem; }
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
     .comp-select {
-      background: rgba(255,255,255,0.18);
-      border: none;
-      color: var(--white);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
       border-radius: 10px;
       padding: 7px 8px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
     }
 
     .comp-select option {
-      color: var(--text-dark);
-      background: var(--white);
+      background: #0f172a;
+      color: #f8fafc;
     }
 
     .icon-btn {
-      background: rgba(255,255,255,0.16);
-      border: none;
-      color: var(--white);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.85rem;
+      padding: 7px 10px;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
-    .wallet-label { font-size: 0.88rem; opacity: 0.9; margin-bottom: 4px; }
-    .wallet-value { font-size: 2rem; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.5px; }
-
-    .sub-receber {
-      font-size: 0.8rem;
-      opacity: 0.92;
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
       margin-bottom: 14px;
-      background: rgba(255,255,255,0.12);
-      padding: 8px 12px;
-      border-radius: 10px;
+    }
+
+    .hero-top {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
     }
 
-    .summary-box {
-      background: var(--soft-panel);
-      color: var(--text-dark);
-      border-radius: 16px;
-      padding: 14px 10px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      margin-bottom: 16px;
-    }
-
-    .summary-col { text-align: center; }
-    .summary-col:first-child { border-right: 1px solid rgba(15, 23, 42, 0.14); }
-    .summary-col small { display: block; color: var(--muted); font-size: 0.78rem; margin-bottom: 4px; }
-    .val-in { color: var(--green); font-weight: 800; font-size: 1.05rem; }
-    .val-out { color: var(--red); font-weight: 800; font-size: 1.05rem; }
-
-    .choice-title {
-      font-size: 0.88rem;
-      opacity: 0.92;
-      margin: 4px 0 10px;
+    .hero-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
       font-weight: 600;
     }
 
-    .quick-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
+    .hero-comp-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
     }
 
-    .action-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 15px 12px;
-      color: var(--white);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .hero-balance {
+      font-size: 2.05rem;
+      font-weight: 800;
+      margin: 2px 0 14px;
+      letter-spacing: -0.6px;
+    }
+
+    .pills-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mini-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 0.76rem;
+    }
+
+    .mini-pill span {
+      display: block;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .mini-pill strong {
+      font-size: 0.88rem;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .flow-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .flow-box small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .val-in { color: #4ade80; font-weight: 800; font-size: 0.98rem; }
+    .val-out { color: #f87171; font-weight: 800; font-size: 0.98rem; }
+
+    .actions-section {
+      margin-bottom: 14px;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary-action {
+      border: none;
+      border-radius: 15px;
+      padding: 14px 12px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
     .btn-receita { background: var(--green); }
     .btn-despesa { background: var(--red); }
 
-    .btn-conta-pagar {
+    .btn-secondary-wide {
       width: 100%;
-      border: none;
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 11px 12px;
-      background: rgba(255,255,255,0.16);
-      color: var(--white);
+      background: var(--surface);
+      color: var(--text);
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      margin-bottom: 16px;
     }
 
     .panel {
-      background: var(--card-blue);
-      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
       padding: 16px;
       margin-bottom: 14px;
     }
 
-    .panel h3 {
-      margin: 0 0 12px;
-      font-size: 0.98rem;
+    .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .panel-header h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
     }
 
     .btn-fechar {
-      background: rgba(255,255,255,0.16);
-      border: none;
-      color: var(--white);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
       border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.78rem;
+      padding: 5px 10px;
+      font-size: 0.76rem;
       cursor: pointer;
     }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.78rem; opacity: 0.9; margin-bottom: 4px; }
-    .field input, .field select {
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 10px;
-      border: none;
-      background: var(--white);
-      color: var(--text-dark);
-      font-size: 0.92rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.9rem;
     }
 
     .btn-save {
       width: 100%;
       padding: 13px;
       border: none;
-      border-radius: 12px;
-      background: #10b981;
-      color: var(--white);
+      border-radius: 13px;
+      background: #16a34a;
+      color: #ffffff;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
     }
 
-    .recent-item {
-      background: rgba(255,255,255,0.1);
-      border-radius: 12px;
+    .item-card {
+      background: var(--surface-soft);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
       padding: 11px 12px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 10px;
       margin-bottom: 8px;
     }
 
-    .recent-item:last-child { margin-bottom: 0; }
-    .recent-left strong { display: block; font-size: 0.92rem; }
-    .recent-left small { opacity: 0.8; font-size: 0.76rem; display: block; }
-    .recent-right { text-align: right; font-weight: 700; font-size: 0.92rem; white-space: nowrap; }
-    .recent-right small { display: block; font-weight: 500; font-size: 0.75rem; opacity: 0.85; }
+    .item-card:last-child { margin-bottom: 0; }
+    .item-title { font-size: 0.9rem; font-weight: 700; display: block; }
+    .item-meta { font-size: 0.74rem; color: var(--text-muted); display: block; margin-top: 2px; }
+    .item-amount { text-align: right; font-weight: 800; font-size: 0.9rem; white-space: nowrap; }
+    .item-sub { display: block; font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
 
     .badge-pendente {
       display: inline-block;
       background: #fef3c7;
       color: #92400e;
-      font-size: 0.68rem;
-      font-weight: 700;
+      font-size: 0.66rem;
+      font-weight: 800;
       padding: 2px 6px;
       border-radius: 6px;
       margin-left: 6px;
@@ -257,8 +345,8 @@
       display: inline-block;
       background: #dbeafe;
       color: #1e40af;
-      font-size: 0.68rem;
-      font-weight: 700;
+      font-size: 0.66rem;
+      font-weight: 800;
       padding: 2px 6px;
       border-radius: 6px;
       margin-left: 6px;
@@ -267,42 +355,43 @@
     .acoes-item {
       display: flex;
       gap: 6px;
-      margin-top: 7px;
+      margin-top: 8px;
     }
 
     .mini-btn {
       border: none;
       border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .mini-pagar { background: #10b981; color: #fff; }
-    .mini-editar { background: var(--amber); color: var(--text-dark); }
+    .mini-pagar { background: #22c55e; color: #052e16; }
+    .mini-editar { background: var(--amber); color: #1e293b; }
 
     .extrato-filtros {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 6px;
       margin-bottom: 12px;
     }
 
     .filtro-btn {
-      flex: 1;
-      border: none;
-      border-radius: 9px;
-      padding: 7px 6px;
-      background: rgba(255,255,255,0.14);
-      color: var(--white);
-      font-size: 0.76rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     .filtro-btn.active {
-      background: var(--white);
-      color: var(--text-dark);
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #ffffff;
     }
 
     .extrato-dia {
@@ -312,23 +401,23 @@
     .extrato-dia-cab {
       display: flex;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      opacity: 0.9;
-      padding: 5px 8px;
-      background: rgba(15, 23, 42, 0.25);
-      border-radius: 8px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 9px;
       margin-bottom: 6px;
     }
 
     .toast {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.84rem;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
       text-align: center;
       display: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .toast.ok { display: block; background: #dcfce7; color: #166534; }
@@ -339,11 +428,13 @@
       bottom: 0;
       width: 100%;
       max-width: 480px;
-      background: #1d4ed8;
+      background: rgba(15, 23, 42, 0.95);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1fr 1fr 1fr 1fr;
-      padding: 8px 8px;
+      padding: 8px;
       gap: 6px;
+      backdrop-filter: blur(10px);
     }
 
     .nav-btn {
@@ -351,41 +442,45 @@
       border-radius: 12px;
       padding: 10px 4px;
       background: transparent;
-      color: rgba(255,255,255,0.78);
+      color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
     }
 
     .nav-btn.active {
-      background: var(--amber);
-      color: var(--text-dark);
+      background: var(--blue-pill);
+      color: #ffffff;
     }
 
     .hidden { display: none; }
-    .config-box { display: none; background: rgba(15, 23, 42, 0.35); padding: 12px; border-radius: 12px; margin-bottom: 14px; }
+    .config-box { display: none; }
     .config-box.open { display: block; }
   </style>
 </head>
 <body>
-  <div class="phone-frame">
-    <div class="content">
-      <div class="top-card">
-        <div class="user-info">
-          <div class="avatar">A</div>
+  <div class="app-shell">
+    <div class="main-area">
+      <div class="header-bar">
+        <div class="brand-left">
+          <div class="brand-badge">360</div>
           <div>
-            <small>Bem-vindo,</small>
-            <strong>Alexandre</strong>
+            <div class="brand-title">Finanças 360º</div>
+            <div class="brand-sub">Alexandre • Galaxy A57</div>
           </div>
         </div>
-        <div style="display:flex; gap:6px; align-items:center;">
+        <div class="header-controls">
           <select id="selCompetencia" class="comp-select" onchange="trocarCompetencia()"></select>
-          <button type="button" class="icon-btn" onclick="sincronizarTudo(true)">↻</button>
-          <button type="button" class="icon-btn" onclick="toggleConfig()">⚙️</button>
+          <button type="button" class="icon-btn" onclick="sincronizarTudo(true)" title="Sincronizar">↻</button>
+          <button type="button" class="icon-btn" onclick="toggleConfig()" title="Configurar">⚙️</button>
         </div>
       </div>
 
-      <div id="configBox" class="config-box">
+      <div id="configBox" class="panel config-box">
+        <div class="panel-header">
+          <h3>Conexão Web App</h3>
+          <button type="button" class="btn-fechar" onclick="toggleConfig()">✕</button>
+        </div>
         <div class="field">
           <label>URL do Web App (Apps Script)</label>
           <input type="url" id="apiUrl" />
@@ -394,50 +489,61 @@
           <label>Token</label>
           <input type="text" id="apiToken" />
         </div>
-        <button type="button" class="btn-save" onclick="salvarConfig()">Salvar</button>
+        <button type="button" class="btn-save" onclick="salvarConfig()">Salvar Configuração</button>
       </div>
 
+      <div id="toast" class="toast"></div>
+
       <div id="viewInicio">
-        <div class="wallet-label">Carteira Total (O que tenho em caixa)</div>
-        <h1 id="saldoTotal" class="wallet-value">R$ 0,00</h1>
-
-        <div class="sub-receber">
-          <span>A Receber (<span class="lbl-comp"></span>): <strong id="valorAReceber">R$ 0,00</strong></span>
-          <span>A Pagar (<span class="lbl-comp"></span>): <strong id="valorAPagarComp">R$ 0,00</strong></span>
-        </div>
-
-        <div class="summary-box">
-          <div class="summary-col">
-            <small>Receita</small>
-            <span id="totalReceita" class="val-in">+ R$ 0,00</span>
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="hero-label">Carteira Total (Caixa Confirmado)</span>
+            <span class="hero-comp-tag">Comp. <span class="lbl-comp"></span></span>
           </div>
-          <div class="summary-col">
-            <small>Despesas</small>
-            <span id="totalDespesa" class="val-out">- R$ 0,00</span>
+          <h1 id="saldoTotal" class="hero-balance">R$ 0,00</h1>
+
+          <div class="pills-row">
+            <div class="mini-pill">
+              <span>A Receber (<span class="lbl-comp"></span>)</span>
+              <strong id="valorAReceber" style="color:#60a5fa;">R$ 0,00</strong>
+            </div>
+            <div class="mini-pill">
+              <span>A Pagar (<span class="lbl-comp"></span>)</span>
+              <strong id="valorAPagarComp" style="color:#fbbf24;">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="flow-grid">
+            <div class="flow-box">
+              <small>Receitas no Caixa</small>
+              <span id="totalReceita" class="val-in">+ R$ 0,00</span>
+            </div>
+            <div class="flow-box">
+              <small>Despesas Pagas</small>
+              <span id="totalDespesa" class="val-out">- R$ 0,00</span>
+            </div>
           </div>
         </div>
 
-        <div class="choice-title">O que você deseja registrar?</div>
-        <div class="quick-actions">
-          <button type="button" class="action-btn btn-receita" onclick="abrirFormularioTipo('ENTRADA')">
-            ↗ Adicionar Receita
-          </button>
-          <button type="button" class="action-btn btn-despesa" onclick="abrirFormularioTipo('SAÍDA')">
-            ↘ Adicionar Despesa
+        <div class="actions-section">
+          <div class="actions-grid">
+            <button type="button" class="btn-primary-action btn-receita" onclick="abrirFormularioTipo('ENTRADA')">
+              + Receita
+            </button>
+            <button type="button" class="btn-primary-action btn-despesa" onclick="abrirFormularioTipo('SAÍDA')">
+              - Despesa
+            </button>
+          </div>
+          <button type="button" class="btn-secondary-wide" onclick="abrirFormularioTipo('A_PAGAR')">
+            + Nova Conta a Pagar (<span class="lbl-comp"></span>)
           </button>
         </div>
-
-        <button type="button" class="btn-conta-pagar" onclick="abrirFormularioTipo('A_PAGAR')">
-          + Lançar Conta a Pagar na Competência (<span class="lbl-comp"></span>)
-        </button>
-
-        <div id="toast" class="toast"></div>
 
         <form id="formLancamento" class="panel hidden">
-          <h3>
-            <span id="tituloForm">Novo Lançamento</span>
+          <div class="panel-header">
+            <h3 id="tituloForm">Novo Lançamento</h3>
             <button type="button" class="btn-fechar" onclick="fecharFormulario()">✕ Fechar</button>
-          </h3>
+          </div>
 
           <div class="row-2">
             <div class="field">
@@ -499,34 +605,34 @@
             <input type="text" id="descricao" placeholder="Ex.: Mercado, Salário..." required />
           </div>
 
-          <button type="submit" id="btnSalvar" class="btn-save">Salvar Rápido</button>
+          <button type="submit" id="btnSalvar" class="btn-save">Salvar Lançamento</button>
         </form>
       </div>
 
       <div id="viewUltimos5" class="hidden">
         <div class="panel">
-          <h3>
-            <span>Últimos 5 Lançamentos</span>
-            <button type="button" class="icon-btn" onclick="sincronizarTudo(true)">Atualizar</button>
-          </h3>
+          <div class="panel-header">
+            <h3>Últimos 5 Lançamentos</h3>
+            <button type="button" class="icon-btn" onclick="sincronizarTudo(true)">↻</button>
+          </div>
           <div id="listaUltimos5"></div>
         </div>
       </div>
 
       <div id="viewPagarEditar" class="hidden">
         <div class="panel">
-          <h3>
-            <span>Pagar & Editar (<span class="lbl-comp"></span>)</span>
+          <div class="panel-header">
+            <h3>Pagar & Editar (<span class="lbl-comp"></span>)</h3>
             <button type="button" class="icon-btn" onclick="abrirFormularioTipo('A_PAGAR')">+ Conta</button>
-          </h3>
+          </div>
           <div id="listaPagarEditar"></div>
         </div>
 
         <form id="formEditar" class="panel hidden">
-          <h3>
-            <span>Editar Título</span>
+          <div class="panel-header">
+            <h3>Editar Título</h3>
             <button type="button" class="btn-fechar" onclick="fecharEdicao()">✕</button>
-          </h3>
+          </div>
           <input type="hidden" id="editId" />
           <div class="row-2">
             <div class="field">
@@ -554,9 +660,9 @@
 
       <div id="viewExtrato" class="hidden">
         <div class="panel">
-          <h3>
-            <span>Extrato Geral (<span class="lbl-comp"></span>)</span>
-          </h3>
+          <div class="panel-header">
+            <h3>Extrato Geral (<span class="lbl-comp"></span>)</h3>
+          </div>
           <div class="extrato-filtros">
             <button type="button" id="fltTodos" class="filtro-btn active" onclick="setFiltroExtrato('TODOS')">Todos</button>
             <button type="button" id="fltCaixa" class="filtro-btn" onclick="setFiltroExtrato('CAIXA')">Caixa</button>
@@ -568,10 +674,10 @@
     </div>
 
     <div class="bottom-nav">
-      <button type="button" id="navInicio" class="nav-btn active" onclick="mudarAba('inicio')">🏠 Início</button>
-      <button type="button" id="navUltimos5" class="nav-btn" onclick="mudarAba('ultimos5')">📋 Últimos 5</button>
-      <button type="button" id="navPagar" class="nav-btn" onclick="mudarAba('pagar')">💳 Pagar</button>
-      <button type="button" id="navExtrato" class="nav-btn" onclick="mudarAba('extrato')">📄 Extrato</button>
+      <button type="button" id="navInicio" class="nav-btn active" onclick="mudarAba('inicio')">Início</button>
+      <button type="button" id="navUltimos5" class="nav-btn" onclick="mudarAba('ultimos5')">Últimos 5</button>
+      <button type="button" id="navPagar" class="nav-btn" onclick="mudarAba('pagar')">Pagar</button>
+      <button type="button" id="navExtrato" class="nav-btn" onclick="mudarAba('extrato')">Extrato</button>
     </div>
   </div>
 
@@ -815,27 +921,27 @@
       const lista = obterListaOrganizadaUltimos5();
       const container = document.getElementById("listaUltimos5");
       if (!lista.length) {
-        container.innerHTML = `<p style="opacity:0.8;font-size:0.86rem;margin:0;">Nenhum lançamento recente nesta competência.</p>`;
+        container.innerHTML = `<p style="color:#cbd5e1;font-size:0.84rem;margin:0;">Nenhum lançamento recente nesta competência.</p>`;
         return;
       }
       container.innerHTML = lista.map(item => {
         const isEntrada = String(item.tipo).toUpperCase() === "ENTRADA";
         const isReceber = String(item.status || "").toLowerCase().includes("receber") || item.natureza === "PREVISAO";
         const sinal = isEntrada ? "+" : "-";
-        const cor = isReceber ? "#93c5fd" : (isEntrada ? "#86efac" : "#fca5a5");
+        const cor = isReceber ? "#60a5fa" : (isEntrada ? "#4ade80" : "#f87171");
         const badge = item.pendente
           ? `<span class="badge-pendente">Na fila</span>`
           : (isReceber ? `<span class="badge-receber">A Receber</span>` : "");
         const horarioTexto = item.hora ? ` às ${item.hora}` : "";
         return `
-          <div class="recent-item">
-            <div class="recent-left">
-              <strong>${item.descricao || item.categoria}${badge}</strong>
-              <small>${item.data}${horarioTexto} • ${item.instituicao || item.formaPagamento || ""}</small>
+          <div class="item-card">
+            <div>
+              <span class="item-title">${item.descricao || item.categoria}${badge}</span>
+              <span class="item-meta">${item.data}${horarioTexto} • ${item.instituicao || item.formaPagamento || ""}</span>
             </div>
-            <div class="recent-right" style="color:${cor};">
+            <div class="item-amount" style="color:${cor};">
               ${sinal} ${formatarMoeda(item.valor)}
-              <small>${item.categoria || ""}</small>
+              <span class="item-sub">${item.categoria || ""}</span>
             </div>
           </div>
         `;
@@ -849,26 +955,26 @@
       const container = document.getElementById("listaPagarEditar");
 
       if (!titulos.length) {
-        container.innerHTML = `<p style="opacity:0.82;font-size:0.86rem;margin:0;">Nenhuma conta a pagar na competência ${comp}.</p>`;
+        container.innerHTML = `<p style="color:#cbd5e1;font-size:0.84rem;margin:0;">Nenhuma conta a pagar na competência ${comp}.</p>`;
         return;
       }
 
       container.innerHTML = titulos.map(t => {
         const pago = String(t.status || "").toLowerCase() === "pago";
-        const cor = pago ? "#86efac" : "#fca5a5";
+        const cor = pago ? "#4ade80" : "#f87171";
         return `
-          <div class="recent-item">
-            <div class="recent-left">
-              <strong>${t.descricao}</strong>
-              <small>Venc.: ${t.vencimento || "-"} • Comp.: ${t.competencia || comp} • ${pago ? "PAGO" : "PENDENTE"}</small>
+          <div class="item-card">
+            <div>
+              <span class="item-title">${t.descricao}</span>
+              <span class="item-meta">Venc.: ${t.vencimento || "-"} • Comp.: ${t.competencia || comp} • ${pago ? "PAGO" : "PENDENTE"}</span>
               <div class="acoes-item">
-                ${!pago ? `<button type="button" class="mini-btn mini-pagar" onclick="pagarTitulo('${t.id}')">✓ Pagar</button>` : ""}
-                <button type="button" class="mini-btn mini-editar" onclick='abrirEdicao(${JSON.stringify(t)})'>✎ Editar</button>
+                ${!pago ? `<button type="button" class="mini-btn mini-pagar" onclick="pagarTitulo('${t.id}')">Pagar</button>` : ""}
+                <button type="button" class="mini-btn mini-editar" onclick='abrirEdicao(${JSON.stringify(t)})'>Editar</button>
               </div>
             </div>
-            <div class="recent-right" style="color:${cor};">
+            <div class="item-amount" style="color:${cor};">
               ${formatarMoeda(t.valor)}
-              <small>${t.instituicao || t.formaPagamento || ""}</small>
+              <span class="item-sub">${t.instituicao || t.formaPagamento || ""}</span>
             </div>
           </div>
         `;
@@ -938,7 +1044,7 @@
 
       const container = document.getElementById("listaExtrato");
       if (!lista.length) {
-        container.innerHTML = `<p style="opacity:0.82;font-size:0.86rem;margin:0;">Sem lançamentos para este filtro na competência ${comp}.</p>`;
+        container.innerHTML = `<p style="color:#cbd5e1;font-size:0.84rem;margin:0;">Sem lançamentos para este filtro na competência ${comp}.</p>`;
         return;
       }
 
@@ -957,17 +1063,17 @@
           const isEntrada = String(item.tipo).toUpperCase() === "ENTRADA";
           const isReceber = String(item.status || "").toLowerCase().includes("receber") || item.natureza === "PREVISAO";
           const sinal = isEntrada ? "+" : "-";
-          const cor = isReceber ? "#93c5fd" : (isEntrada ? "#86efac" : "#fca5a5");
+          const cor = isReceber ? "#60a5fa" : (isEntrada ? "#4ade80" : "#f87171");
           const badge = isReceber ? `<span class="badge-receber">A Receber</span>` : "";
           return `
-            <div class="recent-item">
-              <div class="recent-left">
-                <strong>${item.descricao || item.categoria}${badge}</strong>
-                <small>${item.instituicao || "-"} • ${item.formaPagamento || "-"}${item.hora ? " • " + item.hora : ""}</small>
+            <div class="item-card">
+              <div>
+                <span class="item-title">${item.descricao || item.categoria}${badge}</span>
+                <span class="item-meta">${item.instituicao || "-"} • ${item.formaPagamento || "-"}${item.hora ? " • " + item.hora : ""}</span>
               </div>
-              <div class="recent-right" style="color:${cor};">
+              <div class="item-amount" style="color:${cor};">
                 ${sinal} ${formatarMoeda(item.valor)}
-                <small>${isReceber ? "Previsão" : "Caixa"}</small>
+                <span class="item-sub">${isReceber ? "Previsão" : "Caixa"}</span>
               </div>
             </div>
           `;
