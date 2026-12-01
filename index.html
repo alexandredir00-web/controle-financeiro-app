@@ -79,7 +79,7 @@
       cursor: pointer;
     }
 
-    .wallet-label { font-size: 0.84rem; opacity: 0.9; margin-bottom: 2px; }
+    .wallet-label { font-size: 0.84rem; opacity: 0.92; margin-bottom: 2px; }
     .wallet-value { font-size: 1.95rem; font-weight: 800; margin: 0 0 12px; }
 
     .grid-3 {
@@ -133,6 +133,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
+      gap: 8px;
     }
 
     .panel-header h3 { margin: 0; font-size: 0.95rem; }
@@ -162,14 +163,106 @@
       cursor: pointer;
     }
 
-    .day-group { margin-bottom: 12px; }
-    .day-title {
-      font-size: 0.76rem;
-      font-weight: 700;
+    .sub-summary {
+      background: rgba(15, 23, 42, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+    }
+    .sub-summary span { display: block; opacity: 0.82; font-size: 0.72rem; }
+    .sub-summary strong { font-size: 0.92rem; }
+
+    .section-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
       opacity: 0.85;
-      padding: 4px 2px 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.16);
-      margin-bottom: 6px;
+      margin: 12px 0 6px;
+    }
+
+    /* Extrato estilo banco */
+    .filter-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pill-btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      border-radius: 9px;
+      padding: 7px 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--white);
+      color: var(--text-dark);
+    }
+
+    .bank-card {
+      background: #f8fafc;
+      color: var(--text-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .bank-day-head {
+      background: #e2e8f0;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #334155;
+    }
+    .bank-tx {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      border-left: 4px solid transparent;
+    }
+    .bank-tx:last-child { border-bottom: none; }
+    .bank-tx.tx-in { border-left-color: var(--green); }
+    .bank-tx.tx-out { border-left-color: var(--red); }
+    .bank-tx.tx-prev { border-left-color: #2563eb; background: #eff6ff; }
+
+    .bank-tx-left strong { display: block; font-size: 0.86rem; color: #0f172a; }
+    .bank-tx-left small { display: block; font-size: 0.72rem; color: #64748b; margin-top: 2px; }
+    .bank-tx-right { text-align: right; white-space: nowrap; }
+    .bank-tx-right strong { display: block; font-size: 0.88rem; }
+    .bank-tx-right small { display: block; font-size: 0.69rem; color: #64748b; margin-top: 2px; }
+
+    .badge-prev {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+    .badge-venc {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-left: 4px;
     }
 
     .item-row {
@@ -184,7 +277,7 @@
     }
 
     .item-info strong { display: block; font-size: 0.88rem; }
-    .item-info small { opacity: 0.82; font-size: 0.73rem; }
+    .item-info small { opacity: 0.84; font-size: 0.73rem; display: block; }
     .item-val { text-align: right; font-weight: 800; font-size: 0.88rem; white-space: nowrap; }
     .item-val small { display: block; font-weight: 500; font-size: 0.7rem; opacity: 0.85; }
 
@@ -270,20 +363,20 @@
 
       <!-- ABA INÍCIO -->
       <div id="viewInicio">
-        <div class="wallet-label">O que tenho (Caixa Real)</div>
+        <div class="wallet-label">O que tenho (Caixa Real Disponível)</div>
         <h1 id="valCaixaReal" class="wallet-value">R$ 0,00</h1>
 
         <div class="grid-3">
           <div class="cell">
-            <small>A Receber</small>
+            <small>A Receber (<span class="lbl-comp"></span>)</small>
             <strong id="valAReceber" class="c-rec">R$ 0,00</strong>
           </div>
           <div class="cell">
-            <small>A Pagar (Mês)</small>
+            <small>A Pagar (<span class="lbl-comp"></span>)</small>
             <strong id="valAPagar" class="c-pag">R$ 0,00</strong>
           </div>
           <div class="cell">
-            <small>Entradas (Caixa)</small>
+            <small>Entradas Caixa</small>
             <strong id="valEntradas" class="c-in">R$ 0,00</strong>
           </div>
         </div>
@@ -313,6 +406,17 @@
             </div>
           </div>
 
+          <div id="camposContaPagar" class="row-2 hidden">
+            <div class="field">
+              <label>Data de Vencimento</label>
+              <input type="date" id="vencimentoConta" />
+            </div>
+            <div class="field">
+              <label>Competência do Título</label>
+              <select id="competenciaConta"></select>
+            </div>
+          </div>
+
           <div class="row-2">
             <div class="field">
               <label>Forma de Pagamento</label>
@@ -339,7 +443,7 @@
             <label>Situação do Recebimento</label>
             <select id="situacaoReceita">
               <option value="Confirmado">Já entrou no caixa (Confirmado)</option>
-              <option value="A Receber">Ainda vou receber (A Receber)</option>
+              <option value="A Receber">Ainda vou receber (Não entra no caixa agora)</option>
             </select>
           </div>
 
@@ -353,7 +457,7 @@
 
         <div class="panel">
           <div class="panel-header">
-            <h3>Últimos 5 Lançamentos</h3>
+            <h3>Últimos 5 Lançamentos (<span class="lbl-comp"></span>)</h3>
           </div>
           <div id="listaUltimos5"></div>
         </div>
@@ -363,9 +467,21 @@
       <div id="viewPagarEditar" class="hidden">
         <div class="panel">
           <div class="panel-header">
-            <h3>Pagar & Editar (<span id="labelCompPagar"></span>)</h3>
+            <h3>Pagar & Editar • Comp. <span class="lbl-comp"></span></h3>
             <button type="button" class="icon-btn" onclick="abrirForm('A_PAGAR')">+ Título</button>
           </div>
+
+          <div class="sub-summary">
+            <div>
+              <span>Em Aberto nesta Competência</span>
+              <strong id="subPagarAberto" style="color:#fca5a5;">R$ 0,00</strong>
+            </div>
+            <div>
+              <span>Pago nesta Competência</span>
+              <strong id="subPagarPago" style="color:#86efac;">R$ 0,00</strong>
+            </div>
+          </div>
+
           <div id="listaPagarCompetencia"></div>
         </div>
 
@@ -385,6 +501,16 @@
               <input type="date" id="editVenc" required />
             </div>
           </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Competência</label>
+              <select id="editComp"></select>
+            </div>
+            <div class="field">
+              <label>Categoria</label>
+              <select id="editCat"></select>
+            </div>
+          </div>
           <div class="field">
             <label>Descrição</label>
             <input type="text" id="editDesc" required />
@@ -397,8 +523,26 @@
       <div id="viewExtrato" class="hidden">
         <div class="panel">
           <div class="panel-header">
-            <h3>Extrato Geral (<span id="labelCompExtrato"></span>)</h3>
+            <h3>Extrato Bancário • <span class="lbl-comp"></span></h3>
           </div>
+
+          <div class="sub-summary">
+            <div>
+              <span>Entradas Efetivadas (Caixa)</span>
+              <strong id="extEntradas" style="color:#86efac;">R$ 0,00</strong>
+            </div>
+            <div>
+              <span>Saídas Efetivadas (Caixa)</span>
+              <strong id="extSaidas" style="color:#fca5a5;">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <div class="filter-pills">
+            <button type="button" id="pillTodos" class="pill-btn active" onclick="filtrarExtrato('TODOS')">Todos</button>
+            <button type="button" id="pillCaixa" class="pill-btn" onclick="filtrarExtrato('CAIXA')">Só Caixa</button>
+            <button type="button" id="pillPrev" class="pill-btn" onclick="filtrarExtrato('PREVISAO')">A Receber</button>
+          </div>
+
           <div id="listaExtratoBanco"></div>
         </div>
       </div>
@@ -416,6 +560,8 @@
     const DEFAULT_TOKEN = "WORKANA_FIN_2026";
 
     let modoForm = null;
+    let filtroExtratoAtual = "TODOS";
+
     const categorias = {
       "ENTRADA": ["Salário", "Freelance / Consultoria", "Dividendos & Investimentos", "Outras Receitas"],
       "SAÍDA": ["Alimentação & Supermercado", "Moradia & Contas", "Transporte & Combustível", "Saúde & Bem-estar", "Lazer & Restaurantes", "Compras Pessoais"],
@@ -427,19 +573,32 @@
       return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}`;
     }
 
-    function montarSeletorCompetencia() {
-      const sel = document.getElementById("selCompetencia");
+    function gerarOpcoesCompetencia() {
       const base = new Date();
       const opcoes = [];
-      for (let d = -3; d <= 6; d++) {
+      for (let d = -3; d <= 12; d++) {
         const dt = new Date(base.getFullYear(), base.getMonth() + d, 1);
         const val = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
         const rotulo = dt.toLocaleDateString("pt-BR", { month: "short", year: "numeric" });
         opcoes.push({ val, rotulo });
       }
+      return opcoes;
+    }
+
+    function montarSeletoresCompetencia() {
+      const opcoes = gerarOpcoesCompetencia();
+      const htmlOpts = opcoes.map(o => `<option value="${o.val}">${o.val} (${o.rotulo})</option>`).join("");
+
+      const selPrincipal = document.getElementById("selCompetencia");
+      selPrincipal.innerHTML = htmlOpts;
       const salva = localStorage.getItem("fin_comp_ativa") || competenciaAtualSistema();
-      sel.innerHTML = opcoes.map(o => `<option value="${o.val}">${o.val} (${o.rotulo})</option>`).join("");
-      sel.value = opcoes.some(o => o.val === salva) ? salva : competenciaAtualSistema();
+      selPrincipal.value = opcoes.some(o => o.val === salva) ? salva : competenciaAtualSistema();
+
+      document.getElementById("competenciaConta").innerHTML = htmlOpts;
+      document.getElementById("editComp").innerHTML = htmlOpts;
+      document.getElementById("editCat").innerHTML = categorias["A_PAGAR"]
+        .map(c => `<option value="${c}">${c}</option>`).join("");
+
       atualizarLabelsCompetencia();
     }
 
@@ -449,13 +608,14 @@
 
     function atualizarLabelsCompetencia() {
       const c = getCompetenciaAtiva();
-      document.getElementById("labelCompPagar").textContent = c;
-      document.getElementById("labelCompExtrato").textContent = c;
+      document.querySelectorAll(".lbl-comp").forEach(el => { el.textContent = c; });
     }
 
     function trocarCompetencia() {
       localStorage.setItem("fin_comp_ativa", getCompetenciaAtiva());
       atualizarLabelsCompetencia();
+      fecharForm();
+      fecharEdicao();
       renderizarTudoDoCache();
       sincronizarTudo(false);
     }
@@ -468,7 +628,7 @@
       document.getElementById("apiUrl").value = urlFinal;
       document.getElementById("apiToken").value = localStorage.getItem("fin_api_token") || DEFAULT_TOKEN;
 
-      montarSeletorCompetencia();
+      montarSeletoresCompetencia();
       renderizarTudoDoCache();
       sincronizarTudo(false);
     });
@@ -495,13 +655,23 @@
     function abrirForm(tipo) {
       modoForm = tipo;
       mudarAba("inicio");
+      const comp = getCompetenciaAtiva();
       const titulos = {
         "ENTRADA": "Nova Receita (+)",
         "SAÍDA": "Nova Despesa (-)",
-        "A_PAGAR": `Nova Conta a Pagar (${getCompetenciaAtiva()})`
+        "A_PAGAR": `Nova Conta a Pagar (${comp})`
       };
       document.getElementById("tituloForm").textContent = titulos[tipo] || "Novo Lançamento";
       document.getElementById("campoAReceber").classList.toggle("hidden", tipo !== "ENTRADA");
+      document.getElementById("camposContaPagar").classList.toggle("hidden", tipo !== "A_PAGAR");
+
+      if (tipo === "A_PAGAR") {
+        const hoje = new Date();
+        const diaStr = String(hoje.getDate()).padStart(2, "0");
+        document.getElementById("vencimentoConta").value = `${comp}-${diaStr}`;
+        document.getElementById("competenciaConta").value = comp;
+      }
+
       document.getElementById("categoria").innerHTML = (categorias[tipo] || [])
         .map(c => `<option value="${c}">${c}</option>`).join("");
       document.getElementById("formMov").classList.remove("hidden");
@@ -529,20 +699,20 @@
       return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    function chaveEstado() {
-      return `fin_estado_${getCompetenciaAtiva()}`;
+    function chaveEstado(comp) {
+      return `fin_estado_${comp || getCompetenciaAtiva()}`;
     }
 
-    function lerEstadoLocal() {
-      return JSON.parse(localStorage.getItem(chaveEstado()) || JSON.stringify({
-        resumo: { caixaReal: 0, aReceber: 0, aPagarCompetencia: 0, receita: 0 },
+    function lerEstadoLocal(comp) {
+      return JSON.parse(localStorage.getItem(chaveEstado(comp)) || JSON.stringify({
+        resumo: { caixaReal: 0, aReceber: 0, aPagarCompetencia: 0, aPagarPagoCompetencia: 0, receita: 0, despesa: 0 },
         contasAPagarCompetencia: [],
         extrato: []
       }));
     }
 
-    function salvarEstadoLocal(estado) {
-      localStorage.setItem(chaveEstado(), JSON.stringify(estado));
+    function salvarEstadoLocal(estado, comp) {
+      localStorage.setItem(chaveEstado(comp), JSON.stringify(estado));
     }
 
     function renderizarTudoDoCache() {
@@ -552,6 +722,12 @@
       document.getElementById("valAReceber").textContent = moeda(r.aReceber);
       document.getElementById("valAPagar").textContent = moeda(r.aPagarCompetencia);
       document.getElementById("valEntradas").textContent = moeda(r.receita);
+
+      document.getElementById("subPagarAberto").textContent = moeda(r.aPagarCompetencia);
+      document.getElementById("subPagarPago").textContent = moeda(r.aPagarPagoCompetencia);
+
+      document.getElementById("extEntradas").textContent = `+ ${moeda(r.receita)}`;
+      document.getElementById("extSaidas").textContent = `- ${moeda(r.despesa)}`;
 
       renderizarUltimos5(est.extrato || []);
       renderizarPagarCompetencia(est.contasAPagarCompetencia || []);
@@ -567,13 +743,14 @@
       }
       el.innerHTML = top5.map(item => {
         const isIn = item.tipo === "ENTRADA";
+        const isPrev = item.natureza === "PREVISAO";
         return `
           <div class="item-row">
             <div class="item-info">
-              <strong>${item.descricao || item.categoria}</strong>
-              <small>${item.data}${item.hora ? " às " + item.hora : ""} • ${item.status || ""}</small>
+              <strong>${item.descricao || item.categoria}${isPrev ? '<span class="badge-prev">A Receber</span>' : ''}</strong>
+              <small>${item.data}${item.hora ? " às " + item.hora : ""} • ${item.instituicao || ""}</small>
             </div>
-            <div class="item-val" style="color:${isIn ? "#86efac" : "#fca5a5"};">
+            <div class="item-val" style="color:${isPrev ? "#93c5fd" : (isIn ? "#86efac" : "#fca5a5")};">
               ${isIn ? "+" : "-"} ${moeda(item.valor)}
               <small>${item.categoria || ""}</small>
             </div>
@@ -592,13 +769,18 @@
         return;
       }
 
-      el.innerHTML = filtrados.map(t => {
+      const pendentes = filtrados.filter(t => String(t.status || "").toLowerCase() !== "pago");
+      const pagos = filtrados.filter(t => String(t.status || "").toLowerCase() === "pago");
+
+      const renderCard = (t) => {
         const pago = String(t.status || "").toLowerCase() === "pago";
+        const badgeVenc = t.vencida ? `<span class="badge-venc">VENCIDA</span>` : "";
         return `
           <div class="item-row">
             <div class="item-info">
-              <strong>${t.descricao}</strong>
-              <small>Venc.: ${t.vencimento || "-"} • Comp.: ${t.competencia || comp} • ${pago ? "PAGO" : "PENDENTE"}</small>
+              <strong>${t.descricao}${badgeVenc}</strong>
+              <small>Venc.: ${t.vencimento || "-"} • Comp.: ${t.competencia || comp}</small>
+              <small>${t.categoria || "-"} • ${t.instituicao || "-"} (${t.formaPagamento || "-"})</small>
               <div class="item-actions">
                 ${!pago ? `<button type="button" class="mini-btn btn-pagar" onclick="pagarAgora('${t.id}')">✓ Pagar</button>` : ""}
                 <button type="button" class="mini-btn btn-editar" onclick='abrirEdicao(${JSON.stringify(t)})'>✎ Editar</button>
@@ -606,22 +788,48 @@
             </div>
             <div class="item-val" style="color:${pago ? "#86efac" : "#fca5a5"};">
               ${moeda(t.valor)}
-              <small>${t.formaPagamento || ""}</small>
+              <small>${pago ? "PAGO" : "EM ABERTO"}</small>
             </div>
           </div>
         `;
-      }).join("");
+      };
+
+      let html = "";
+      if (pendentes.length) {
+        html += `<div class="section-tag">Em Aberto (${pendentes.length})</div>`;
+        html += pendentes.map(renderCard).join("");
+      }
+      if (pagos.length) {
+        html += `<div class="section-tag">Pagos (${pagos.length})</div>`;
+        html += pagos.map(renderCard).join("");
+      }
+      el.innerHTML = html;
+    }
+
+    function filtrarExtrato(tipo) {
+      filtroExtratoAtual = tipo;
+      document.getElementById("pillTodos").classList.toggle("active", tipo === "TODOS");
+      document.getElementById("pillCaixa").classList.toggle("active", tipo === "CAIXA");
+      document.getElementById("pillPrev").classList.toggle("active", tipo === "PREVISAO");
+      const est = lerEstadoLocal();
+      renderizarExtratoBanco(est.extrato || []);
     }
 
     function renderizarExtratoBanco(lista) {
       const el = document.getElementById("listaExtratoBanco");
-      if (!lista.length) {
-        el.innerHTML = `<p style="opacity:0.82;font-size:0.84rem;margin:0;">Sem movimentações registradas nesta competência.</p>`;
+      const filtrada = lista.filter(item => {
+        if (filtroExtratoAtual === "CAIXA") return item.natureza !== "PREVISAO";
+        if (filtroExtratoAtual === "PREVISAO") return item.natureza === "PREVISAO";
+        return true;
+      });
+
+      if (!filtrada.length) {
+        el.innerHTML = `<p style="opacity:0.82;font-size:0.84rem;margin:0;">Nenhuma movimentação encontrada para este filtro.</p>`;
         return;
       }
 
       const grupos = new Map();
-      for (const item of lista) {
+      for (const item of filtrada) {
         const dia = item.data || "Sem data";
         if (!grupos.has(dia)) grupos.set(dia, []);
         grupos.get(dia).push(item);
@@ -629,22 +837,34 @@
 
       let html = "";
       grupos.forEach((itens, dia) => {
-        html += `<div class="day-group"><div class="day-title">${dia}</div>`;
+        const saldoDia = itens[0].saldoApos;
+        html += `<div class="bank-card">`;
+        html += `<div class="bank-day-head"><span>📅 ${dia}</span><span>Saldo do dia: ${moeda(saldoDia)}</span></div>`;
+
         html += itens.map(it => {
           const isIn = it.tipo === "ENTRADA";
+          const isPrev = it.natureza === "PREVISAO";
+          const classeTx = isPrev ? "tx-prev" : (isIn ? "tx-in" : "tx-out");
+          const corVal = isPrev ? "#1d4ed8" : (isIn ? "#16a34a" : "#dc2626");
+          const btnReceber = isPrev
+            ? `<button type="button" class="mini-btn btn-pagar" style="margin-top:4px;" onclick="confirmarRecebimento('${it.id}')">✓ Receber</button>`
+            : "";
+
           return `
-            <div class="item-row">
-              <div class="item-info">
-                <strong>${it.descricao || it.categoria}</strong>
-                <small>${it.instituicao || "-"} • ${it.formaPagamento || "-"} • ${it.status || "Confirmado"}</small>
+            <div class="bank-tx ${classeTx}">
+              <div class="bank-tx-left">
+                <strong>${it.descricao || it.categoria}${isPrev ? '<span class="badge-prev">A RECEBER</span>' : ''}</strong>
+                <small>${it.categoria || "-"} • ${it.instituicao || "-"} • ${it.formaPagamento || "-"}</small>
+                ${btnReceber}
               </div>
-              <div class="item-val" style="color:${isIn ? "#86efac" : "#fca5a5"};">
-                ${isIn ? "+" : "-"} ${moeda(it.valor)}
-                <small>${it.hora || ""}</small>
+              <div class="bank-tx-right">
+                <strong style="color:${corVal};">${isIn ? "+" : "-"} ${moeda(it.valor)}</strong>
+                <small>${it.hora ? it.hora + " • " : ""}${isPrev ? "Fora do caixa" : "Saldo: " + moeda(it.saldoApos)}</small>
               </div>
             </div>
           `;
         }).join("");
+
         html += `</div>`;
       });
 
@@ -655,6 +875,8 @@
       document.getElementById("editId").value = t.id;
       document.getElementById("editValor").value = t.valor;
       document.getElementById("editVenc").value = t.vencimentoIso || "";
+      document.getElementById("editComp").value = t.competencia || getCompetenciaAtiva();
+      if (t.categoria) document.getElementById("editCat").value = t.categoria;
       document.getElementById("editDesc").value = t.descricao;
       document.getElementById("formEditarTitulo").classList.remove("hidden");
     }
@@ -672,13 +894,14 @@
         id: document.getElementById("editId").value,
         valor: parseFloat(document.getElementById("editValor").value),
         vencimento: document.getElementById("editVenc").value,
-        competencia: getCompetenciaAtiva(),
+        competencia: document.getElementById("editComp").value,
+        categoria: document.getElementById("editCat").value,
         descricao: document.getElementById("editDesc").value.trim()
       };
       fecharEdicao();
       mostrarToast("Atualizando título...", "ok");
       await enviarPost(cfg.url, payload);
-      await sincronizarTudo(false);
+      await sincronizarTudo(true);
     });
 
     async function pagarAgora(id) {
@@ -689,6 +912,17 @@
         acao: "pagar_titulo",
         id,
         dataPagamento: new Date().toISOString().slice(0, 10)
+      });
+      await sincronizarTudo(true);
+    }
+
+    async function confirmarRecebimento(id) {
+      const cfg = getCfg();
+      mostrarToast("Confirmando entrada no caixa...", "ok");
+      await enviarPost(cfg.url, {
+        token: cfg.token,
+        acao: "baixar_receber",
+        id
       });
       await sincronizarTudo(true);
     }
@@ -722,7 +956,7 @@
             resumo: json.resumo || {},
             contasAPagarCompetencia: json.contasAPagarCompetencia || [],
             extrato: json.extrato || []
-          });
+          }, comp);
           renderizarTudoDoCache();
           if (mostrarFeedback) mostrarToast(`Sincronizado (${comp})!`, "ok");
         }
@@ -740,33 +974,39 @@
       const dataIso = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
       const dataBr = `${String(agora.getDate()).padStart(2, "0")}/${String(agora.getMonth() + 1).padStart(2, "0")}/${agora.getFullYear()}`;
       const horaStr = `${String(agora.getHours()).padStart(2, "0")}:${String(agora.getMinutes()).padStart(2, "0")}`;
-      const comp = getCompetenciaAtiva();
+      const compAtiva = getCompetenciaAtiva();
       const valorNum = parseFloat(document.getElementById("valor").value);
       const descBase = document.getElementById("descricao").value.trim();
 
-      const est = lerEstadoLocal();
-      est.resumo = est.resumo || { caixaReal: 0, aReceber: 0, aPagarCompetencia: 0, receita: 0 };
-
       let payload;
+      let compDestino = compAtiva;
+
       if (modoForm === "A_PAGAR") {
+        const vencVal = document.getElementById("vencimentoConta").value || dataIso;
+        compDestino = document.getElementById("competenciaConta").value || compAtiva;
+        const partesV = vencVal.split("-");
+        const vencBr = partesV.length === 3 ? `${partesV[2]}/${partesV[1]}/${partesV[0]}` : dataBr;
+
         payload = {
           token: cfg.token,
           acao: "conta_a_pagar",
-          vencimento: dataIso,
+          vencimento: vencVal,
           hora: horaStr,
-          competencia: comp,
+          competencia: compDestino,
           categoria: document.getElementById("categoria").value,
           descricao: `${descBase} [${horaStr}]`,
           instituicao: document.getElementById("instituicao").value,
           formaPagamento: document.getElementById("formaPagamento").value,
           valor: valorNum
         };
-        est.resumo.aPagarCompetencia = Number(est.resumo.aPagarCompetencia || 0) + valorNum;
-        est.contasAPagarCompetencia.unshift({
+
+        const estDest = lerEstadoLocal(compDestino);
+        estDest.resumo.aPagarCompetencia = Number(estDest.resumo.aPagarCompetencia || 0) + valorNum;
+        estDest.contasAPagarCompetencia.unshift({
           id: "TEMP-" + Date.now(),
-          vencimento: dataBr,
-          vencimentoIso: dataIso,
-          competencia: comp,
+          vencimento: vencBr,
+          vencimentoIso: vencVal,
+          competencia: compDestino,
           categoria: payload.categoria,
           descricao: payload.descricao,
           instituicao: payload.instituicao,
@@ -774,14 +1014,17 @@
           valor: valorNum,
           status: "Pendente"
         });
+        salvarEstadoLocal(estDest, compDestino);
       } else {
         const sit = modoForm === "ENTRADA" ? document.getElementById("situacaoReceita").value : "Confirmado";
+        const ehPrev = modoForm === "ENTRADA" && sit === "A Receber";
+
         payload = {
           token: cfg.token,
           acao: "lancamento",
           data: dataIso,
           hora: horaStr,
-          competencia: comp,
+          competencia: compAtiva,
           tipo: modoForm,
           categoria: document.getElementById("categoria").value,
           descricao: `${descBase} [${horaStr}]`,
@@ -791,8 +1034,9 @@
           status: sit
         };
 
+        const est = lerEstadoLocal(compAtiva);
         if (modoForm === "ENTRADA") {
-          if (sit === "A Receber") {
+          if (ehPrev) {
             est.resumo.aReceber = Number(est.resumo.aReceber || 0) + valorNum;
           } else {
             est.resumo.caixaReal = Number(est.resumo.caixaReal || 0) + valorNum;
@@ -800,6 +1044,7 @@
           }
         } else {
           est.resumo.caixaReal = Number(est.resumo.caixaReal || 0) - valorNum;
+          est.resumo.despesa = Number(est.resumo.despesa || 0) + valorNum;
         }
 
         est.extrato.unshift({
@@ -807,23 +1052,25 @@
           data: dataBr,
           dataIso,
           hora: horaStr,
-          competencia: comp,
+          competencia: compAtiva,
           tipo: modoForm,
           categoria: payload.categoria,
           descricao: payload.descricao,
           instituicao: payload.instituicao,
           formaPagamento: payload.formaPagamento,
           valor: valorNum,
-          status: sit
+          status: sit,
+          natureza: ehPrev ? "PREVISAO" : "CAIXA",
+          saldoApos: est.resumo.caixaReal
         });
+        salvarEstadoLocal(est, compAtiva);
       }
 
-      salvarEstadoLocal(est);
       renderizarTudoDoCache();
       document.getElementById("valor").value = "";
       document.getElementById("descricao").value = "";
       fecharForm();
-      mostrarToast(`Salvo às ${horaStr} na competência ${comp}!`, "ok");
+      mostrarToast(`Salvo às ${horaStr} na competência ${compDestino}!`, "ok");
 
       await enviarPost(cfg.url, payload);
       setTimeout(() => sincronizarTudo(false), 1200);
