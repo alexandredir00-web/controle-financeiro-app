@@ -462,7 +462,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const urlSalva = localStorage.getItem("fin_api_url");
-      const urlFinal = (!urlSalva || urlSalva.includes("AKfycbwn21c0G8CFaS4jKKHQBcOerg4duIC57LtnbVXZq3_3umV0X8cGg0UrujBUsHfpm1zNwA"))
+      const urlFinal = (!urlSalva || urlSalva.includes("AKfycbxDkkkLz7yJ3ugczlSVzwM3S6qHb4N6TdfeX9BSiVm_6XJlinhIuF-aPxXt3j227w5ctw"))
         ? DEFAULT_API_URL : urlSalva;
       localStorage.setItem("fin_api_url", urlFinal);
       document.getElementById("apiUrl").value = urlFinal;
