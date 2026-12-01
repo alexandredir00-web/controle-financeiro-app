@@ -8,9 +8,8 @@
   <meta name="theme-color" content="#1d4ed8" />
   <style>
     :root {
-      --bg-top: #2563eb;
       --bg-bottom: #0f172a;
-      --surface: rgba(15, 23, 42, 0.72);
+      --surface: rgba(15, 23, 42, 0.76);
       --surface-soft: rgba(255, 255, 255, 0.08);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
@@ -44,7 +43,7 @@
     }
 
     .main-area {
-      padding: 16px 16px 92px;
+      padding: 16px 16px 96px;
     }
 
     .header-bar {
@@ -312,6 +311,19 @@
       cursor: pointer;
     }
 
+    .btn-danger-outline {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fecaca;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
     .item-card {
       background: var(--surface-soft);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -422,13 +434,14 @@
 
     .toast.ok { display: block; background: #dcfce7; color: #166534; }
     .toast.warn { display: block; background: #fef3c7; color: #92400e; }
+    .toast.err { display: block; background: #fee2e2; color: #991b1b; }
 
     .bottom-nav {
       position: fixed;
       bottom: 0;
       width: 100%;
       max-width: 480px;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.96);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -482,7 +495,7 @@
           <button type="button" class="btn-fechar" onclick="toggleConfig()">✕</button>
         </div>
         <div class="field">
-          <label>URL do Web App (Apps Script)</label>
+          <label>URL do Web App (Apps Script /exec)</label>
           <input type="url" id="apiUrl" />
         </div>
         <div class="field">
@@ -490,6 +503,7 @@
           <input type="text" id="apiToken" />
         </div>
         <button type="button" class="btn-save" onclick="salvarConfig()">Salvar Configuração</button>
+        <button type="button" class="btn-danger-outline" onclick="limparCacheForcado()">Atualizar App e Limpar Cache Local</button>
       </div>
 
       <div id="toast" class="toast"></div>
@@ -570,25 +584,11 @@
           <div class="row-2">
             <div class="field">
               <label>Forma de Pagamento</label>
-              <select id="formaPagamento" required>
-                <option value="PIX">PIX</option>
-                <option value="Cartão de Crédito">Cartão de Crédito</option>
-                <option value="Cartão de Débito">Cartão de Débito</option>
-                <option value="Dinheiro">Dinheiro</option>
-                <option value="Transferência (TED/DOC)">Transferência (TED/DOC)</option>
-                <option value="Boleto">Boleto</option>
-              </select>
+              <select id="formaPagamento" required></select>
             </div>
             <div class="field">
               <label>Instituição</label>
-              <select id="instituicao" required>
-                <option value="Banco Inter">Banco Inter</option>
-                <option value="Bradesco">Bradesco</option>
-                <option value="Banco do Brasil">Banco do Brasil</option>
-                <option value="Mercado Pago">Mercado Pago</option>
-                <option value="Dinheiro em Espécie">Dinheiro em Espécie</option>
-                <option value="Reserva / Investimentos">Reserva / Investimentos</option>
-              </select>
+              <select id="instituicao" required></select>
             </div>
           </div>
 
@@ -688,11 +688,59 @@
     let tipoSelecionado = null;
     let filtroExtrato = "TODOS";
 
-    const categoriasPorTipo = {
-      "ENTRADA": ["Salário", "Freelance / Consultoria", "Dividendos & Investimentos", "Outras Receitas"],
-      "SAÍDA": ["Alimentação & Casa", "Moradia & Contas", "Transporte & Veículo", "Saúde & Bem-estar", "Lazer & Pessoal", "Operacional / Contas", "Cartão de Crédito"],
-      "A_PAGAR": ["Operacional / Contas", "Moradia & Contas", "Cartão de Crédito", "Alimentação & Casa", "Transporte & Veículo", "Saúde & Bem-estar"]
+    const CONFIG_PADRAO = {
+      bancos: [
+        "Banco Inter",
+        "Bradesco",
+        "Banco do Brasil",
+        "Mercado Pago",
+        "Dinheiro em Espécie",
+        "Reserva / Investimentos"
+      ],
+      categoriasReceita: [
+        "Salário / Pró-labore",
+        "Freelance / Consultoria",
+        "Dividendos & Investimentos",
+        "Reembolsos & Bonificações",
+        "Outras Receitas"
+      ],
+      categoriasDespesa: [
+        "Alimentação & Casa",
+        "Lazer & Pessoal",
+        "Operacional / Contas",
+        "Transporte & Veículo",
+        "Cartão de Crédito",
+        "Moradia & Contas",
+        "Saúde & Bem-estar",
+        "Empréstimos & Descontos CLT"
+      ],
+      formasPagamento: [
+        "PIX",
+        "Cartão de Crédito",
+        "Cartão de Débito",
+        "Dinheiro",
+        "Transferência (TED/DOC)",
+        "Boleto"
+      ]
     };
+
+    function obterConfiguracoesListas() {
+      try {
+        const salvo = JSON.parse(localStorage.getItem("fin_listas_config") || "null");
+        if (salvo && Array.isArray(salvo.bancos) && salvo.bancos.length) {
+          return salvo;
+        }
+      } catch (e) {}
+      return CONFIG_PADRAO;
+    }
+
+    function aplicarListasNosSelects() {
+      const listas = obterConfiguracoesListas();
+      document.getElementById("instituicao").innerHTML = listas.bancos
+        .map(b => `<option value="${b}">${b}</option>`).join("");
+      document.getElementById("formaPagamento").innerHTML = listas.formasPagamento
+        .map(f => `<option value="${f}">${f}</option>`).join("");
+    }
 
     function competenciaAtual() {
       const agora = new Date();
@@ -755,16 +803,13 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const urlSalva = localStorage.getItem("fin_api_url");
-      const isUrlAntiga = !urlSalva
-        || urlSalva.includes("AKfycbwn21c0G8CFaS4jKKHQBcOerg4duIC57LtnbVXZq3_3umV0X8cGg0UrujBUsHfpm1zNwA")
-        || urlSalva.includes("AKfycbxcgEl9JXm7aYPqtXCLpUTa-qsPXNaPc_YJEUHU1Zu9Wv1hePhHGBH1gL7K0vsGJJl9NA");
-
-      const urlFinal = isUrlAntiga ? DEFAULT_API_URL : urlSalva;
+      const urlFinal = (!urlSalva || !urlSalva.endsWith("/exec")) ? DEFAULT_API_URL : urlSalva;
       localStorage.setItem("fin_api_url", urlFinal);
 
       document.getElementById("apiUrl").value = urlFinal;
       document.getElementById("apiToken").value = localStorage.getItem("fin_api_token") || DEFAULT_TOKEN;
 
+      aplicarListasNosSelects();
       montarCompetencias();
       renderizarCacheNaTela();
       sincronizarTudo(false);
@@ -819,9 +864,11 @@
         document.getElementById("vencimentoTitulo").value = `${comp}-${diaStr}`;
       }
 
+      const listas = obterConfiguracoesListas();
+      const cats = tipo === "ENTRADA" ? listas.categoriasReceita : listas.categoriasDespesa;
       const selCat = document.getElementById("categoria");
-      selCat.innerHTML = (categoriasPorTipo[tipo] || [])
-        .map(c => `<option value="${c}">${c}</option>`).join("");
+      selCat.innerHTML = (cats || []).map(c => `<option value="${c}">${c}</option>`).join("");
+
       document.getElementById("formLancamento").classList.remove("hidden");
       document.getElementById("valor").focus();
     }
@@ -841,6 +888,18 @@
       localStorage.setItem("fin_api_token", cfg.token);
       mostrarToast("Configuração salva!", "ok");
       sincronizarTudo(true);
+    }
+
+    async function limparCacheForcado() {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+      location.reload();
     }
 
     function formatarMoeda(v) {
@@ -1008,20 +1067,30 @@
       };
       fecharEdicao();
       mostrarToast("Atualizando título...", "ok");
-      await enviarRegistroServidor(cfg.url, payload);
-      await buscarDadosPlanilha();
+      const res = await enviarRegistroServidor(cfg.url, payload);
+      if (res.ok) {
+        await buscarDadosPlanilha();
+        mostrarToast("Título atualizado na planilha!", "ok");
+      } else {
+        mostrarToast("Erro ao editar: " + res.message, "err");
+      }
     });
 
     async function pagarTitulo(id) {
       const cfg = getConfigAtiva();
       mostrarToast("Baixando título e lançando no caixa...", "ok");
-      await enviarRegistroServidor(cfg.url, {
+      const res = await enviarRegistroServidor(cfg.url, {
         token: cfg.token,
         acao: "pagar_titulo",
         id,
         dataPagamento: new Date().toISOString().slice(0, 10)
       });
-      await buscarDadosPlanilha();
+      if (res.ok) {
+        await buscarDadosPlanilha();
+        mostrarToast("Conta baixada como PAGO!", "ok");
+      } else {
+        mostrarToast("Erro ao baixar: " + res.message, "err");
+      }
     }
 
     function setFiltroExtrato(filtro) {
@@ -1057,8 +1126,7 @@
 
       let html = "";
       porDia.forEach((itens, dia) => {
-        const saldoDia = itens[0].saldoApos !== undefined ? `Saldo: ${formatarMoeda(itens[0].saldoApos)}` : "";
-        html += `<div class="extrato-dia"><div class="extrato-dia-cab"><span>${dia}</span><span>${saldoDia}</span></div>`;
+        html += `<div class="extrato-dia"><div class="extrato-dia-cab"><span>${dia}</span><span>${itens.length} mov.</span></div>`;
         html += itens.map(item => {
           const isEntrada = String(item.tipo).toUpperCase() === "ENTRADA";
           const isReceber = String(item.status || "").toLowerCase().includes("receber") || item.natureza === "PREVISAO";
@@ -1069,7 +1137,7 @@
             <div class="item-card">
               <div>
                 <span class="item-title">${item.descricao || item.categoria}${badge}</span>
-                <span class="item-meta">${item.instituicao || "-"} • ${item.formaPagamento || "-"}${item.hora ? " • " + item.hora : ""}</span>
+                <span class="item-meta">${item.instituicao || "-"} • ${item.categoria || "-"}${item.hora ? " • " + item.hora : ""}</span>
               </div>
               <div class="item-amount" style="color:${cor};">
                 ${sinal} ${formatarMoeda(item.valor)}
@@ -1086,34 +1154,33 @@
 
     async function enviarRegistroServidor(url, registro) {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 8000);
+      const timer = setTimeout(() => controller.abort(), 12000);
       try {
         const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(registro),
+          redirect: "follow",
           signal: controller.signal
         });
         clearTimeout(timer);
-        if (!res.ok) throw new Error("Falha HTTP " + res.status);
-        const data = await res.json();
-        if (data && data.status !== "success") {
-          throw new Error(data.message || "Erro no Apps Script");
+        if (!res.ok) {
+          return { ok: false, message: "HTTP " + res.status };
         }
-        return true;
+        const texto = await res.text();
+        let data;
+        try {
+          data = JSON.parse(texto);
+        } catch (parseErr) {
+          return { ok: false, message: "Resposta inválida do servidor (verifique implantação /exec)." };
+        }
+        if (data && data.status === "success") {
+          return { ok: true, data };
+        }
+        return { ok: false, message: (data && data.message) || "Erro no Apps Script" };
       } catch (err) {
         clearTimeout(timer);
-        try {
-          await fetch(url, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(registro)
-          });
-          return true;
-        } catch (e2) {
-          return false;
-        }
+        return { ok: false, message: err.name === "AbortError" ? "Tempo esgotado" : "Sem conexão" };
       }
     }
 
@@ -1126,8 +1193,8 @@
       const restantes = [];
 
       for (const item of fila) {
-        const ok = await enviarRegistroServidor(cfg.url, item);
-        if (ok) {
+        const res = await enviarRegistroServidor(cfg.url, item);
+        if (res.ok) {
           enviados++;
         } else {
           restantes.push(item);
@@ -1145,13 +1212,14 @@
       if (!cfg.url) return false;
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 9000);
+      const timer = setTimeout(() => controller.abort(), 12000);
 
       try {
         const endpoint = `${cfg.url}?token=${encodeURIComponent(cfg.token)}&competencia=${encodeURIComponent(comp)}&_t=${Date.now()}`;
         const res = await fetch(endpoint, {
           method: "GET",
           cache: "no-store",
+          redirect: "follow",
           signal: controller.signal
         });
         clearTimeout(timer);
@@ -1159,6 +1227,10 @@
 
         const json = await res.json();
         if (json.status === "success") {
+          if (json.configuracoes && Array.isArray(json.configuracoes.bancos)) {
+            localStorage.setItem("fin_listas_config", JSON.stringify(json.configuracoes));
+            aplicarListasNosSelects();
+          }
           salvarDadosCompetencia({
             resumo: json.resumo || {},
             contasAPagarCompetencia: json.contasAPagarCompetencia || [],
@@ -1187,7 +1259,7 @@
         } else if (!leuPlanilha && statusFila.restantes > 0) {
           mostrarToast(`Sem rede agora: ${statusFila.restantes} na fila para envio automático.`, "warn");
         } else if (!leuPlanilha) {
-          mostrarToast("Rede instável no momento; mantendo dados locais.", "warn");
+          mostrarToast("Não foi possível ler a planilha agora. Verifique a implantação /exec.", "err");
         }
       }
     }
@@ -1297,8 +1369,7 @@
           formaPagamento: registro.formaPagamento,
           valor: valorNum,
           status: sitReceita,
-          natureza: isAReceber ? "PREVISAO" : "CAIXA",
-          saldoApos: dadosAtual.resumo.caixaReal
+          natureza: isAReceber ? "PREVISAO" : "CAIXA"
         });
         salvarDadosCompetencia(dadosAtual, compAtiva);
       }
@@ -1311,16 +1382,17 @@
       document.getElementById("valor").value = "";
       document.getElementById("descricao").value = "";
       fecharFormulario();
-      mostrarToast(`Registrado às ${momento.horaStr} (${compDestino})! Enviando à planilha...`, "ok");
+      mostrarToast(`Registrado às ${momento.horaStr}! Sincronizando com a planilha...`, "ok");
 
-      const enviado = await enviarRegistroServidor(cfg.url, registro);
-      if (enviado) {
+      const envio = await enviarRegistroServidor(cfg.url, registro);
+      if (envio.ok) {
         const filaAtual = JSON.parse(localStorage.getItem("fin_fila_pendente") || "[]")
           .filter(item => item.localId !== registro.localId);
         localStorage.setItem("fin_fila_pendente", JSON.stringify(filaAtual));
         await buscarDadosPlanilha();
+        mostrarToast("Salvo na planilha com sucesso!", "ok");
       } else {
-        mostrarToast("Sem conexão: salvo na fila e será enviado assim que entrar na rede.", "warn");
+        mostrarToast(`Na fila offline (${envio.message}). Será reenviado automaticamente.`, "warn");
       }
     });
 
@@ -1329,7 +1401,7 @@
       el.textContent = msg;
       el.className = `toast ${tipo}`;
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3500);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 4000);
     }
 
     if ("serviceWorker" in navigator) {
