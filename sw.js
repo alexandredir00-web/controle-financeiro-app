@@ -1,4 +1,4 @@
-const CACHE_NAME = "financas-360-v14";
+const CACHE_NAME = "financas-360-v16";
 const ASSETS = [
   "./",
   "./index.html",
@@ -22,7 +22,12 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  if (event.request.url.includes("script.google.com")) return;
+  if (
+    event.request.url.includes("script.google.com") ||
+    event.request.url.includes("script.googleusercontent.com")
+  ) {
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)
