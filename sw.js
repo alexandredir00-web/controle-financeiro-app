@@ -1,10 +1,14 @@
-const CACHE_NAME = "financas-360-v3";
-const ASSETS = ["./", "./index.html", "./manifest.json"];
+const CACHE_NAME = "financas-360-v6";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json"
+];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
   );
 });
 
@@ -18,15 +22,14 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  if (event.request.url.includes("script.google.com")) return;
 
   event.respondWith(
     fetch(event.request)
-      .then((response) => {
-        const clone = response.clone();
+      .then((res) => {
+        const clone = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        return response;
+        return res;
       })
       .catch(() => caches.match(event.request))
   );
