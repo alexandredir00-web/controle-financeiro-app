@@ -25,7 +25,6 @@
     }
     body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
 
-    /* Header & Seletor de Competência */
     .topbar {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
@@ -60,7 +59,6 @@
 
     .container { max-width: 680px; margin: 0 auto; padding: 14px; }
 
-    /* Cards Principais: Separação Estrita Caixa vs Competência */
     .kpi-hero {
       background: var(--card);
       border-radius: 14px;
@@ -88,7 +86,6 @@
     .tag-green { background: var(--green-bg); color: var(--green); }
     .tag-red { background: var(--red-bg); color: var(--red); }
 
-    /* Botões de Ação Principal */
     .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .btn-action {
       border: none;
@@ -106,7 +103,6 @@
     .btn-receita { background: var(--green); color: #fff; }
     .btn-despesa { background: var(--red); color: #fff; }
 
-    /* Seções / Cards */
     .section-card {
       background: var(--card);
       border-radius: 14px;
@@ -125,7 +121,6 @@
     .section-title { font-size: 14px; font-weight: 800; color: var(--text); }
     .badge-info { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #eff6ff; color: var(--primary-light); }
 
-    /* Formulário */
     .form-box { display: none; }
     .form-box.ativo { display: block; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -154,7 +149,6 @@
       margin-top: 4px;
     }
 
-    /* Blocos por Competência (Pagar & Editar) */
     .comp-group {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -187,7 +181,7 @@
     .titulo-info span { font-size: 11px; color: var(--muted); }
     .titulo-right { text-align: right; }
     .titulo-val { font-size: 14px; font-weight: 800; display: block; }
-    .titulo-btns { display: flex; gap: 5px; justify-content: flex-end; margin-top: 5px; }
+    .titulo-btns { display: flex; gap: 5px; justify-content: flex-end; margin-top: 5px; flex-wrap: wrap; }
     .btn-mini {
       border: none;
       border-radius: 7px;
@@ -198,8 +192,8 @@
     }
     .btn-baixa { background: var(--green-bg); color: var(--green); }
     .btn-edit { background: #e2e8f0; color: var(--text); }
+    .btn-del { background: var(--red-bg); color: var(--red); }
 
-    /* Extrato Estilo Bancário */
     .bank-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .bank-filters select { padding: 9px; border-radius: 10px; border: 1px solid var(--border); font-size: 13px; background: #f8fafc; font-weight: 600; }
     .bank-day-block { margin-bottom: 14px; }
@@ -245,11 +239,9 @@
     .pill-pago { background: #e2e8f0; color: #334155; }
     .pill-pend { background: var(--amber-bg); color: var(--amber); }
 
-    /* Contas Bancárias */
-    .conta-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .conta-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .conta-row:last-child { border-bottom: none; }
 
-    /* Navegação Inferior */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -275,7 +267,6 @@
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
-    /* Modal Edição */
     .modal-bg {
       display: none;
       position: fixed;
@@ -375,11 +366,7 @@
             </div>
             <div class="form-group">
               <label>Situação</label>
-              <select id="inpStatus">
-                <option value="PAGO">Pago / Recebido (Cai no Caixa)</option>
-                <option value="PENDENTE">A Pagar (Fica na Competência)</option>
-                <option value="A_RECEBER">A Receber (Fica na Competência)</option>
-              </select>
+              <select id="inpStatus"></select>
             </div>
             <div class="form-group">
               <label>Categoria</label>
@@ -476,6 +463,7 @@
       </div>
       <form onsubmit="salvarEdicao(event)">
         <input type="hidden" id="editId" />
+        <input type="hidden" id="editNatureza" />
         <div class="form-group">
           <label>Descrição</label>
           <input type="text" id="editDescricao" required />
@@ -510,7 +498,10 @@
             <select id="editConta"></select>
           </div>
         </div>
-        <button type="submit" class="btn-submit">Salvar Alterações</button>
+        <div style="display:grid; grid-template-columns: 1fr 2fr; gap:8px; margin-top:6px;">
+          <button type="button" class="btn-submit" style="background:var(--red);" onclick="excluirEdicao()">Excluir</button>
+          <button type="submit" class="btn-submit">Salvar Alterações</button>
+        </div>
       </form>
     </div>
   </div>
@@ -525,15 +516,15 @@
   <script>
     const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxDkkkLz7yJ3ugczlSVzwM3S6qHb4N6TdfeX9BSiVm_6XJlinhIuF-aPxXt3j227w5ctw/exec';
     const TOKEN = 'WORKANA_FIN_2026';
-    const STORAGE_DATA_KEY = 'fin360_cache_v16';
-    const STORAGE_QUEUE_KEY = 'fin360_queue_v16';
+    const STORAGE_DATA_KEY = 'fin360_cache_v18';
+    const STORAGE_QUEUE_KEY = 'fin360_queue_v18';
 
     let estado = {
       saldoCaixa: 0,
       contas: [],
       categorias: {
         receita: ['Salário / Pró-labore', 'Freelance / Consultoria', 'Dividendos & Investimentos', 'Reembolsos & Bonificações', 'Outras Receitas'],
-        despesa: ['Empréstimos & Descontos CLT', 'Moradia & Contas', 'Alimentação & Casa', 'Lazer & Pessoal', 'Operacional / Contas', 'Transporte & Veículo', 'Cartão de Crédito', 'Saúde & Bem-estar']
+        despesa: ['Empréstimos & Descontos CLT', 'Moradia & Contas', 'Alimentação & Casa', 'Lazer & Pessoal', 'Operacional / Contas', 'Transporte & Veículo', 'Cartão de Crédito', 'Saúde & Bem-estar', 'Outras Despesas']
       },
       lancamentos: []
     };
@@ -571,7 +562,16 @@
       setTimeout(() => { el.style.display = 'none'; }, 3000);
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function isOkResponse(json) {
+      return json && (json.status === 'success' || json.status === 'sucesso');
+    }
+
+    function extrairEstadoPayload(json) {
+      if (!json) return null;
+      return json.dados ? json.dados : json;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
       const selComp = document.getElementById('selCompetencia');
       selComp.value = compAtual();
       selComp.addEventListener('change', () => {
@@ -588,9 +588,14 @@
         } catch (e) {}
       }
 
-      sincronizarFilaOffline().then(() => carregarDados());
-      window.addEventListener('online', () => {
-        sincronizarFilaOffline().then(() => carregarDados());
+      const teveFila = await sincronizarFilaOffline();
+      if (!teveFila) {
+        await carregarDados();
+      }
+
+      window.addEventListener('online', async () => {
+        const synced = await sincronizarFilaOffline();
+        if (!synced) await carregarDados();
       });
     });
 
@@ -599,11 +604,13 @@
       try {
         const res = await fetch(`${DEFAULT_API_URL}?token=${encodeURIComponent(TOKEN)}&t=${Date.now()}`);
         const json = await res.json();
-        if (json.status === 'success') {
-          estado = json;
+        if (isOkResponse(json)) {
+          estado = extrairEstadoPayload(json);
           localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(estado));
           atualizarInterfaceCompleta();
           document.getElementById('statusSync').textContent = 'Sincronizado • ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        } else {
+          document.getElementById('statusSync').textContent = 'Erro API: ' + (json.message || json.mensagem || 'Falha');
         }
       } catch (err) {
         document.getElementById('statusSync').textContent = 'Modo Offline (dados locais)';
@@ -617,10 +624,14 @@
       renderizarPagarEditar();
       renderizarExtratoBancario();
       renderizarContas();
+      atualizarBadgeFila();
     }
 
     function popularSelects() {
-      const contas = estado.contas.length ? estado.contas.map(c => c.nome) : ['Banco Inter', 'Bradesco', 'Banco do Brasil', 'Mercado Pago', 'Dinheiro em Espécie', 'Reserva / Investimentos'];
+      const contas = (estado.contas && estado.contas.length)
+        ? estado.contas.map(c => c.nome)
+        : ['Banco Inter', 'Bradesco', 'Banco do Brasil', 'Mercado Pago', 'Dinheiro em Espécie', 'Reserva / Investimentos'];
+
       ['inpConta', 'editConta'].forEach(id => {
         const el = document.getElementById(id);
         const atual = el.value;
@@ -633,37 +644,29 @@
       filtroBanco.innerHTML = `<option value="TODAS">Todas as Contas</option>` + contas.map(c => `<option value="${c}">${c}</option>`).join('');
       if (bancoSel) filtroBanco.value = bancoSel;
 
-      const todasCats = [...new Set([...estado.categorias.receita, ...estado.categorias.despesa])];
+      const catsRec = (estado.categorias && estado.categorias.receita) ? estado.categorias.receita : [];
+      const catsDesp = (estado.categorias && estado.categorias.despesa) ? estado.categorias.despesa : [];
+      const todasCats = [...new Set([...catsRec, ...catsDesp])];
       const editCat = document.getElementById('editCategoria');
       editCat.innerHTML = todasCats.map(c => `<option value="${c}">${c}</option>`).join('');
     }
 
-    /**
-     * REGRA 1, 2 e 3:
-     * - Saldo Total = somente Caixa real liquidado (PAGO)
-     * - A Receber = somente A_RECEBER da competência ativa
-     * - Contas a Pagar = somente PENDENTE da competência ativa
-     */
     function recalcularVisaoCompetencia() {
       const compAtiva = document.getElementById('selCompetencia').value || compAtual();
-      let saldoReal = 0;
-
-      // Calcula saldo real em caixa a partir das contas + lançamentos PAGO
-      const somaInicial = estado.contas.reduce((acc, c) => acc + Number(c.saldoInicial || 0), 0);
-      saldoReal = somaInicial;
-
+      const somaInicial = (estado.contas || []).reduce((acc, c) => acc + Number(c.saldoInicial || 0), 0);
+      let saldoReal = somaInicial;
       let aReceberComp = 0;
       let aPagarComp = 0;
 
-      estado.lancamentos.forEach(item => {
+      (estado.lancamentos || []).forEach(item => {
         const val = Number(item.valor || 0);
-        const compItem = (item.competencia || (item.dataCompetencia || '').substring(0, 7));
+        const compItem = item.competencia || (item.dataCompetencia || '').substring(0, 7);
 
         if (item.status === 'PAGO') {
           if (item.natureza === 'RECEITA' || item.natureza === 'CREDITO_EMPRESTIMO') saldoReal += val;
           else if (item.natureza === 'DESPESA' || item.natureza === 'EMPRESTIMO' || item.natureza === 'PARCELADO') saldoReal -= val;
         } else if (compItem === compAtiva) {
-          if (item.natureza === 'RECEITA' && item.status === 'A_RECEBER') {
+          if (item.natureza === 'RECEITA' && (item.status === 'A_RECEBER' || item.status === 'PENDENTE')) {
             aReceberComp += val;
           } else if (item.natureza !== 'RECEITA' && item.natureza !== 'TRANSFERENCIA' && item.status === 'PENDENTE') {
             aPagarComp += val;
@@ -678,14 +681,11 @@
       document.getElementById('lblCompPagar').textContent = `Comp. ${formatarMesAno(compAtiva)}`;
     }
 
-    /**
-     * REGRA 4: Pagar & Editar agrupado estritamente por Competência
-     */
     function renderizarPagarEditar() {
       const container = document.getElementById('listaPagarEditar');
       const compAtiva = document.getElementById('selCompetencia').value || compAtual();
 
-      const pendentes = estado.lancamentos.filter(l => l.status !== 'PAGO');
+      const pendentes = (estado.lancamentos || []).filter(l => l.status !== 'PAGO');
       if (!pendentes.length) {
         container.innerHTML = `<div style="text-align:center; padding:20px; color:var(--muted); font-size:13px;">Nenhuma conta a pagar ou a receber pendente.</div>`;
         return;
@@ -698,7 +698,6 @@
         grupos[comp].push(item);
       });
 
-      // Ordena colocando a competência selecionada no topo, seguida das demais em ordem cronológica
       const chavesOrdenadas = Object.keys(grupos).sort((a, b) => {
         if (a === compAtiva) return -1;
         if (b === compAtiva) return 1;
@@ -745,9 +744,6 @@
       }).join('');
     }
 
-    /**
-     * REGRA 5: Extrato Geral estilo Bancário (Agrupado por Data, Conta, Direção e Saldo do Dia)
-     */
     function renderizarExtratoBancario() {
       const container = document.getElementById('listaExtrato');
       const bancoFiltro = document.getElementById('filtroExtratoBanco').value || 'TODAS';
@@ -755,7 +751,7 @@
 
       document.getElementById('extratoResumoBadge').textContent = bancoFiltro === 'TODAS' ? 'Consolidado' : bancoFiltro;
 
-      let lista = estado.lancamentos.filter(item => {
+      let lista = (estado.lancamentos || []).filter(item => {
         const matchBanco = bancoFiltro === 'TODAS' || item.contaOrigem === bancoFiltro || item.contaDestino === bancoFiltro;
         if (!matchBanco) return false;
         if (statusFiltro === 'CAIXA') return item.status === 'PAGO';
@@ -768,14 +764,12 @@
         return;
       }
 
-      // Ordena cronologicamente pela data efetiva (Data_Caixa se pago, senão Data_Vencimento)
       lista.sort((a, b) => {
         const da = a.status === 'PAGO' ? (a.dataCaixa || a.dataVencimento) : a.dataVencimento;
         const db = b.status === 'PAGO' ? (b.dataCaixa || b.dataVencimento) : b.dataVencimento;
-        return db.localeCompare(da);
+        return (db || '').localeCompare(da || '');
       });
 
-      // Agrupa por data
       const porDia = {};
       lista.forEach(item => {
         const dia = (item.status === 'PAGO' ? (item.dataCaixa || item.dataVencimento) : item.dataVencimento) || item.dataCompetencia;
@@ -826,13 +820,13 @@
 
     function renderizarUltimos5() {
       const container = document.getElementById('listaUltimos5');
-      const ultimos = [...estado.lancamentos].slice(-5).reverse();
+      const ultimos = [...(estado.lancamentos || [])].slice(-5).reverse();
       if (!ultimos.length) {
         container.innerHTML = `<div style="font-size:12px; color:var(--muted);">Nenhum lançamento registrado ainda.</div>`;
         return;
       }
       container.innerHTML = ultimos.map(t => {
-        const ehEntrada = t.natureza === 'RECEITA';
+        const ehEntrada = t.natureza === 'RECEITA' || t.natureza === 'CREDITO_EMPRESTIMO';
         return `
           <div class="bank-tx">
             <div class="bank-tx-icon ${ehEntrada ? 'tx-in' : 'tx-out'}">${ehEntrada ? '↗' : '↙'}</div>
@@ -851,7 +845,7 @@
 
     function renderizarContas() {
       const container = document.getElementById('listaContas');
-      if (!estado.contas.length) {
+      if (!estado.contas || !estado.contas.length) {
         container.innerHTML = `<div style="font-size:12px; color:var(--muted);">Carregando contas...</div>`;
         return;
       }
@@ -859,7 +853,7 @@
         <div class="conta-row">
           <div>
             <strong>${c.nome}</strong>
-            <div style="font-size:11px; color:var(--muted);">${c.grupo}</div>
+            <div style="font-size:11px; color:var(--muted);">${c.grupo || 'ATIVO_CIRCULANTE'}</div>
           </div>
           <div style="text-align:right;">
             <strong>${formatarMoeda(c.saldoSistema)}</strong>
@@ -874,7 +868,19 @@
       document.getElementById('tituloForm').textContent = natureza === 'RECEITA' ? '+ Nova Receita' : '- Nova Despesa / Conta';
       document.getElementById('inpCompetencia').value = document.getElementById('selCompetencia').value || compAtual();
       document.getElementById('inpVencimento').value = hojeISO();
-      document.getElementById('inpStatus').value = 'PAGO';
+
+      const selStatus = document.getElementById('inpStatus');
+      if (natureza === 'RECEITA') {
+        selStatus.innerHTML = `
+          <option value="PAGO">Recebido (Cai no Caixa Hoje)</option>
+          <option value="A_RECEBER">A Receber (Fica na Competência)</option>
+        `;
+      } else {
+        selStatus.innerHTML = `
+          <option value="PAGO">Pago (Sai do Caixa Hoje)</option>
+          <option value="PENDENTE">A Pagar (Fica na Competência)</option>
+        `;
+      }
 
       const cats = natureza === 'RECEITA' ? estado.categorias.receita : estado.categorias.despesa;
       document.getElementById('inpCategoria').innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
@@ -923,9 +929,10 @@
     }
 
     function abrirModalEditar(id) {
-      const item = estado.lancamentos.find(l => l.id === id);
+      const item = (estado.lancamentos || []).find(l => l.id === id);
       if (!item) return;
       document.getElementById('editId').value = item.id;
+      document.getElementById('editNatureza').value = item.natureza;
       document.getElementById('editDescricao').value = item.descricao;
       document.getElementById('editValor').value = item.valor;
       document.getElementById('editCompetencia').value = item.competencia;
@@ -946,6 +953,7 @@
         token: TOKEN,
         acao: 'EDITAR',
         id: document.getElementById('editId').value,
+        natureza: document.getElementById('editNatureza').value,
         descricao: document.getElementById('editDescricao').value,
         valor: parseFloat(document.getElementById('editValor').value),
         competencia: document.getElementById('editCompetencia').value,
@@ -958,6 +966,22 @@
       await despacharParaApi(payload);
     }
 
+    async function excluirEdicao() {
+      const id = document.getElementById('editId').value;
+      if (!id) return;
+      fecharModalEditar();
+      await despacharParaApi({
+        token: TOKEN,
+        acao: 'EXCLUIR',
+        id: id
+      });
+    }
+
+    function atualizarBadgeFila() {
+      const fila = JSON.parse(localStorage.getItem(STORAGE_QUEUE_KEY) || '[]');
+      document.getElementById('badgeFilaOffline').textContent = fila.length ? `Fila Offline (${fila.length})` : 'Online';
+    }
+
     async function despacharParaApi(payload) {
       try {
         const res = await fetch(DEFAULT_API_URL, {
@@ -966,45 +990,49 @@
           body: JSON.stringify(payload)
         });
         const json = await res.json();
-        if (json.status === 'success') {
-          estado = json.dados;
+        if (isOkResponse(json)) {
+          estado = extrairEstadoPayload(json);
           localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(estado));
           atualizarInterfaceCompleta();
-          mostrarToast(json.message || 'Sincronizado com sucesso!');
+          document.getElementById('statusSync').textContent = 'Sincronizado • ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          mostrarToast(json.message || json.mensagem || 'Sincronizado com sucesso!');
         } else {
-          mostrarToast('Erro: ' + json.message);
+          mostrarToast('Erro: ' + (json.message || json.mensagem || 'Falha na operação'));
         }
       } catch (err) {
         const fila = JSON.parse(localStorage.getItem(STORAGE_QUEUE_KEY) || '[]');
         fila.push(payload);
         localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(fila));
-        document.getElementById('badgeFilaOffline').textContent = `Fila Offline (${fila.length})`;
+        atualizarBadgeFila();
         mostrarToast('Salvo na fila offline! Sincronizará quando houver internet.');
       }
     }
 
     async function sincronizarFilaOffline() {
       const fila = JSON.parse(localStorage.getItem(STORAGE_QUEUE_KEY) || '[]');
-      if (!fila.length) return;
-      const restantes = [];
-      for (const item of fila) {
-        try {
-          const res = await fetch(DEFAULT_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(item)
-          });
-          const json = await res.json();
-          if (json.status === 'success' && json.dados) {
-            estado = json.dados;
-            localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(estado));
-          }
-        } catch (e) {
-          restantes.push(item);
+      if (!fila.length) return false;
+      try {
+        const res = await fetch(DEFAULT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            token: TOKEN,
+            acao: 'SINCRONIZAR_LOTE',
+            itens: fila
+          })
+        });
+        const json = await res.json();
+        if (isOkResponse(json)) {
+          localStorage.removeItem(STORAGE_QUEUE_KEY);
+          estado = extrairEstadoPayload(json);
+          localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(estado));
+          atualizarInterfaceCompleta();
+          mostrarToast(json.message || 'Fila offline sincronizada!');
+          return true;
         }
-      }
-      localStorage.setItem(STORAGE_QUEUE_KEY, JSON.stringify(restantes));
-      document.getElementById('badgeFilaOffline').textContent = restantes.length ? `Fila Offline (${restantes.length})` : 'Online';
+      } catch (e) {}
+      atualizarBadgeFila();
+      return false;
     }
 
     function mudarAba(aba, btn) {
