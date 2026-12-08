@@ -1,4 +1,4 @@
-const CACHE_NAME = 'financas-360-v18';
+const CACHE_NAME = 'financas-360-v19';
 const ASSETS = [
   './',
   './index.html',
@@ -30,7 +30,6 @@ self.addEventListener('fetch', (event) => {
   if (event.request.url.includes('script.google.com')) return;
   if (event.request.url.includes('script.googleusercontent.com')) return;
 
-  // Estratégia Network-First para garantir sincronia entre PC e Celular
   event.respondWith(
     fetch(event.request)
       .then((response) => {
