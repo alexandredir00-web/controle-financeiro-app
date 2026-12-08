@@ -34,6 +34,7 @@ jobs:
           cp index.html www/
           cp manifest.json www/
           cp sw.js www/
+          if [ -d "assets" ]; then cp -r assets www/; fi
 
       - name: Add Android platform & Sync Capacitor
         run: |
