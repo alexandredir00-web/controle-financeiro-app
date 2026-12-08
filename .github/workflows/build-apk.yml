@@ -1,4 +1,4 @@
-name: Gerar APK Financas 360
+name: Build Android APK (Capacitor)
 
 on:
   push:
@@ -10,34 +10,44 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar código
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
 
-      - name: Configurar Java JDK 17
+      - name: Setup Java JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Preparar pasta www e compilar Android
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare www directory
         run: |
+          rm -rf www
           mkdir -p www
-          cp index.html manifest.json sw.js www/ 2>/dev/null || true
-          sed -i 's/"webDir": "\."/"webDir": "www"/g' capacitor.config.json
-          npm install
+          cp index.html www/
+          cp manifest.json www/
+          cp sw.js www/
+
+      - name: Add Android platform & Sync Capacitor
+        run: |
           npx cap add android
           npx cap sync android
+
+      - name: Build Debug APK
+        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Baixar APK Pronto
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Financas-360-APK
+          name: Financas360-Android-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
