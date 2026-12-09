@@ -1,4 +1,4 @@
-const CACHE_NAME = 'financas-360-v31';
+const CACHE_NAME = 'financas-360-v32';
 const ASSETS = [
   './',
   './index.html',
