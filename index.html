@@ -891,6 +891,11 @@
       height: 44px;
     }
 
+    .segmented.two-cols {
+      grid-template-columns: repeat(2, 1fr);
+      margin-bottom: 14px;
+    }
+
     .seg-btn {
       border: none;
       background: transparent;
@@ -1733,7 +1738,7 @@
                 <h2 class="section-title">Pagar e Receber</h2>
                 <p class="section-meta" style="margin-top:2px;" id="pagarCountBadge">0 pendentes</p>
               </div>
-              <button type="button" class="btn-mini btn-edit" onclick="abrirFormulario('DESPESA')">+ Nova conta</button>
+              <button type="button" class="btn-mini btn-edit" onclick="abrirFormulario('DESPESA', 'FUTURO')">+ Nova conta</button>
             </div>
             <div class="search-field">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1814,24 +1819,29 @@
       </div>
       <form id="formLancamento" onsubmit="enviarLancamento(event)">
         <input type="hidden" id="inpNatureza" value="DESPESA" />
+        <input type="hidden" id="inpModoLancamento" value="AVISTA" />
+        <div class="segmented two-cols" role="tablist" aria-label="Modo de lançamento">
+          <button type="button" class="seg-btn active" id="btnModoAvista" onclick="definirModoLancamento('AVISTA')">Pago na hora</button>
+          <button type="button" class="seg-btn" id="btnModoFuturo" onclick="definirModoLancamento('FUTURO')">Futura / parcelada</button>
+        </div>
         <div class="form-grid">
           <div class="form-group full">
             <label for="inpDescricao">Descrição</label>
-            <input type="text" id="inpDescricao" required placeholder="Ex: Supermercado, Salário, Aluguel..." />
+            <input type="text" id="inpDescricao" required placeholder="Ex: Dindin, chinela, lanche, mercado..." />
           </div>
           <div class="form-group">
             <label for="inpValor">Valor (R$)</label>
             <input type="number" id="inpValor" step="0.01" min="0.01" inputmode="decimal" required placeholder="0,00" />
           </div>
           <div class="form-group">
+            <label for="inpVencimento" id="lblInpVencimento">Data</label>
+            <input type="date" id="inpVencimento" required />
+          </div>
+          <div class="form-group campo-futuro">
             <label for="inpCompetencia">Competência</label>
             <input type="month" id="inpCompetencia" required />
           </div>
-          <div class="form-group">
-            <label for="inpVencimento">Vencimento</label>
-            <input type="date" id="inpVencimento" required />
-          </div>
-          <div class="form-group">
+          <div class="form-group campo-futuro">
             <label for="inpStatus">Situação</label>
             <select id="inpStatus"></select>
           </div>
@@ -1840,17 +1850,17 @@
             <select id="inpCategoria"></select>
           </div>
           <div class="form-group">
-            <label for="inpConta">Conta / Banco</label>
+            <label for="inpConta" id="lblInpConta">Pago com</label>
             <select id="inpConta"></select>
           </div>
-          <div class="form-group">
+          <div class="form-group campo-futuro">
             <label for="inpTipoCusto">Tipo de custo</label>
             <select id="inpTipoCusto">
               <option value="VARIAVEL">Variável</option>
               <option value="FIXO">Fixo</option>
             </select>
           </div>
-          <div class="form-group">
+          <div class="form-group campo-futuro">
             <label for="inpParcelas">Parcelas</label>
             <input type="number" id="inpParcelas" min="1" max="60" value="1" inputmode="numeric" oninput="atualizarPreviewParcelas()" />
           </div>
@@ -2813,7 +2823,55 @@
       }
     }
 
-    function abrirFormulario(natureza) {
+    function definirModoLancamento(modo) {
+      const modoFinal = modo === 'FUTURO' ? 'FUTURO' : 'AVISTA';
+      const nat = document.getElementById('inpNatureza').value || 'DESPESA';
+      const ehReceita = nat === 'RECEITA';
+
+      document.getElementById('inpModoLancamento').value = modoFinal;
+      document.getElementById('btnModoAvista').classList.toggle('active', modoFinal === 'AVISTA');
+      document.getElementById('btnModoFuturo').classList.toggle('active', modoFinal === 'FUTURO');
+
+      document.getElementById('btnModoAvista').textContent = ehReceita ? 'Recebido na hora' : 'Pago na hora';
+      document.getElementById('btnModoFuturo').textContent = ehReceita ? 'A receber / parcelada' : 'Futura / parcelada';
+
+      document.querySelectorAll('#formLancamento .campo-futuro').forEach(el => {
+        el.style.display = modoFinal === 'FUTURO' ? 'block' : 'none';
+      });
+
+      const lblVenc = document.getElementById('lblInpVencimento');
+      const lblConta = document.getElementById('lblInpConta');
+      const inpComp = document.getElementById('inpCompetencia');
+      const inpStatus = document.getElementById('inpStatus');
+      const inpDesc = document.getElementById('inpDescricao');
+
+      if (modoFinal === 'AVISTA') {
+        lblVenc.textContent = 'Data';
+        lblConta.textContent = ehReceita ? 'Recebido em' : 'Pago com';
+        inpComp.required = false;
+        const dtVal = document.getElementById('inpVencimento').value || hojeISO();
+        inpComp.value = dtVal.substring(0, 7) || compAtual();
+        inpStatus.value = 'PAGO';
+        document.getElementById('inpTipoCusto').value = 'VARIAVEL';
+        document.getElementById('inpParcelas').value = 1;
+        document.getElementById('parcelasHint').style.display = 'none';
+        inpDesc.placeholder = ehReceita
+          ? 'Ex: Pix recebido, venda, serviço...'
+          : 'Ex: Dindin, chinela, lanche, mercado...';
+      } else {
+        lblVenc.textContent = 'Vencimento';
+        lblConta.textContent = 'Conta / Banco';
+        inpComp.required = true;
+        if (!inpComp.value) inpComp.value = document.getElementById('selCompetencia').value || compAtual();
+        inpStatus.value = ehReceita ? 'A_RECEBER' : 'PENDENTE';
+        inpDesc.placeholder = ehReceita
+          ? 'Ex: Salário, freela, aluguel a receber...'
+          : 'Ex: Aluguel, energia, internet, compra parcelada...';
+        atualizarPreviewParcelas();
+      }
+    }
+
+    function abrirFormulario(natureza, modoInicial = 'AVISTA') {
       sheetAbertoEm = Date.now();
       enviandoLancamento = false;
       document.getElementById('formLancamento').reset();
@@ -2842,7 +2900,7 @@
       document.getElementById('inpCategoria').innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       popularSelects();
       document.getElementById('inpParcelas').value = 1;
-      atualizarPreviewParcelas();
+      definirModoLancamento(modoInicial);
 
       const btnSalvar = document.getElementById('btnSalvar');
       btnSalvar.disabled = false;
@@ -2971,16 +3029,22 @@
       e.preventDefault();
       if (enviandoLancamento || !podeSubmeterSheet()) return;
 
+      const modoLancamento = document.getElementById('inpModoLancamento').value || 'AVISTA';
       const natureza = document.getElementById('inpNatureza').value;
       const descricao = document.getElementById('inpDescricao').value.trim();
       const valorTotal = parseFloat(document.getElementById('inpValor').value);
-      const competenciaBase = document.getElementById('inpCompetencia').value;
-      const vencimentoBase = document.getElementById('inpVencimento').value;
-      const statusBase = document.getElementById('inpStatus').value;
+      const vencimentoBase = document.getElementById('inpVencimento').value || hojeISO();
+      const competenciaBase = modoLancamento === 'AVISTA'
+        ? (vencimentoBase.substring(0, 7) || compAtual())
+        : (document.getElementById('inpCompetencia').value || vencimentoBase.substring(0, 7) || compAtual());
+      const statusBase = modoLancamento === 'AVISTA' ? 'PAGO' : document.getElementById('inpStatus').value;
+      const dataCaixaAvista = modoLancamento === 'AVISTA' ? vencimentoBase : hojeISO();
       const categoria = document.getElementById('inpCategoria').value;
       const contaOrigem = document.getElementById('inpConta').value;
-      const tipoCusto = document.getElementById('inpTipoCusto').value;
-      const totalParcelas = Math.max(1, Math.min(60, parseInt(document.getElementById('inpParcelas').value || '1', 10)));
+      const tipoCusto = modoLancamento === 'AVISTA' ? 'VARIAVEL' : document.getElementById('inpTipoCusto').value;
+      const totalParcelas = modoLancamento === 'AVISTA'
+        ? 1
+        : Math.max(1, Math.min(60, parseInt(document.getElementById('inpParcelas').value || '1', 10)));
 
       if (!descricao || !Number.isFinite(valorTotal) || valorTotal <= 0) {
         mostrarToast('Preencha descrição e valor válido.');
@@ -3012,7 +3076,7 @@
             valor: valorParcela,
             competencia: competenciaBase,
             dataVencimento: vencimentoBase,
-            dataCaixa: statusBase === 'PAGO' ? hojeISO() : '',
+            dataCaixa: statusBase === 'PAGO' ? dataCaixaAvista : '',
             status: statusBase,
             categoria,
             contaOrigem,
@@ -3028,7 +3092,7 @@
             valor: valorTotal,
             competencia: competenciaBase,
             dataVencimento: vencimentoBase,
-            dataCaixa: statusBase === 'PAGO' ? hojeISO() : '',
+            dataCaixa: statusBase === 'PAGO' ? dataCaixaAvista : '',
             status: statusBase,
             categoria,
             contaOrigem,
