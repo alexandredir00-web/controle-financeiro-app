@@ -531,6 +531,19 @@
     .wealth-card .val-green { color: #6ee7b7; }
     .wealth-card .val-red { color: #fda4af; }
 
+    .wealth-submetrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .submetric-cell {
+      min-width: 0;
+    }
+
     .wealth-footer {
       display: flex;
       align-items: center;
@@ -820,6 +833,198 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
+    }
+
+    /* DASHBOARD ANALYTICS CARDS */
+    .dash-mini-seg {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      padding: 3px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .dash-mini-btn {
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      padding: 5px 10px;
+      min-height: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dash-mini-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
+    }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .cat-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .cat-name-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-vals {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .cat-pct {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .cat-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s var(--ease-out);
+    }
+
+    .annual-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .annual-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot i {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .annual-bars {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3px;
+      align-items: end;
+      height: 128px;
+      padding-top: 6px;
+    }
+
+    .a-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      min-height: 44px;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      padding: 2px 1px;
+      border-radius: 7px;
+      cursor: pointer;
+      color: inherit;
+      transition: background-color 0.14s ease;
+    }
+
+    .a-col:hover {
+      background: var(--surface-elevated);
+    }
+
+    .a-col.active-month {
+      background: var(--accent-soft);
+    }
+
+    .a-pair {
+      width: 100%;
+      max-width: 18px;
+      height: 82px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      align-items: end;
+    }
+
+    .a-bar {
+      width: 100%;
+      border-radius: 3px 3px 2px 2px;
+      transition: height 0.35s var(--ease-out);
+      min-height: 2px;
+    }
+
+    .a-bar.in { background: var(--green); }
+    .a-bar.out { background: var(--red); }
+
+    .a-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .a-col.active-month .a-lbl {
+      color: var(--accent);
     }
 
     /* SEARCH & SEGMENTED CONTROLS */
@@ -1539,7 +1744,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
             </svg>
-            <span>Visão Geral</span>
+            <span>Dashboard</span>
           </button>
           <button type="button" class="side-btn" data-tab="pagar" onclick="mudarAba('pagar')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1580,7 +1785,7 @@
             <span>Finanças 360º</span>
           </div>
 
-          <span class="topbar-page-title" id="desktopPageTitle">Visão Geral</span>
+          <span class="topbar-page-title" id="desktopPageTitle">Dashboard</span>
 
           <div class="topbar-controls">
             <div class="comp-stepper">
@@ -1649,6 +1854,16 @@
                     <span class="flow-val tabular" id="fluxoResultadoMes">R$ 0,00</span>
                   </div>
                 </div>
+                <div class="wealth-submetrics">
+                  <div class="submetric-cell">
+                    <span class="flow-lbl">Patrimônio líquido real</span>
+                    <span class="flow-val tabular" id="patrimonioReal">R$ 0,00</span>
+                  </div>
+                  <div class="submetric-cell">
+                    <span class="flow-lbl">Taxa de economia (<span id="lblTaxaMes">--</span>)</span>
+                    <span class="flow-val tabular" id="taxaEconomia">—</span>
+                  </div>
+                </div>
                 <div class="wealth-footer">
                   <span id="statusSync">Sincronizando com planilha...</span>
                   <span id="badgeFilaOffline">Planilha conectada</span>
@@ -1706,9 +1921,45 @@
                 </div>
                 <div id="alocacaoContas"></div>
               </div>
+
+              <!-- DESPESAS POR CATEGORIA -->
+              <div class="section-card" id="cardCategoriasDash">
+                <div class="section-header">
+                  <div>
+                    <h2 class="section-title">Despesas por categoria</h2>
+                    <span class="section-meta tabular" id="lblTotalCatsDash">R$ 0,00 pagos</span>
+                  </div>
+                  <div class="dash-mini-seg" role="group" aria-label="Período das categorias">
+                    <button type="button" class="dash-mini-btn active" id="btnCatMes" onclick="selecionarPeriodoCategorias('MES')">Mês</button>
+                    <button type="button" class="dash-mini-btn" id="btnCatAno" onclick="selecionarPeriodoCategorias('ANO')">Ano</button>
+                  </div>
+                </div>
+                <div id="categoriasDashList"></div>
+              </div>
+
+              <!-- ORÇAMENTO & PRUDÊNCIA (ABA Orcamento_Prudencia) -->
+              <div class="section-card" id="cardOrcamentoDash" style="display:none;">
+                <div class="section-header">
+                  <div>
+                    <h2 class="section-title">Orçamento e prudência</h2>
+                    <span class="section-meta tabular" id="lblResumoOrcDash">Teto do mês</span>
+                  </div>
+                  <span class="section-meta tabular" id="lblOrcMes">--</span>
+                </div>
+                <div id="orcamentoDashList"></div>
+              </div>
             </div>
 
             <div>
+              <!-- EVOLUÇÃO MENSAL DO ANO -->
+              <div class="section-card">
+                <div class="section-header">
+                  <h2 class="section-title">Evolução mensal (<span id="lblAnoGrafico">----</span>)</h2>
+                  <span class="section-meta tabular" id="lblResumoAnual">0 meses</span>
+                </div>
+                <div id="graficoAnual"></div>
+              </div>
+
               <!-- PROJEÇÃO DE COMPROMISSOS FUTUROS -->
               <div class="section-card">
                 <div class="section-header">
@@ -1972,7 +2223,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
         </svg>
-        <span>Início</span>
+        <span>Dashboard</span>
       </button>
       <button type="button" class="nav-btn" data-tab="pagar" onclick="mudarAba('pagar')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2004,6 +2255,7 @@
     const STORAGE_LAST_TX_KEY = 'fin360_last_tx_v1';
 
     let ocultarValores = localStorage.getItem(STORAGE_PRIVACY_KEY) === '1';
+    let periodoCategoriasDash = 'MES';
 
     /* BLOQUEIO ANTI-TOQUE-FANTASMA E DUPLO LANÇAMENTO */
     let sheetAbertoEm = 0;
@@ -2054,6 +2306,7 @@
         receita: [...DEFAULT_CATEGORIAS.receita],
         despesa: [...DEFAULT_CATEGORIAS.despesa]
       },
+      orcamentos: [],
       lancamentos: []
     };
 
@@ -2215,6 +2468,7 @@
           receita: Array.isArray(cats.receita) && cats.receita.length ? cats.receita : [...DEFAULT_CATEGORIAS.receita],
           despesa: Array.isArray(cats.despesa) && cats.despesa.length ? cats.despesa : [...DEFAULT_CATEGORIAS.despesa]
         },
+        orcamentos: Array.isArray(dados.orcamentos) ? dados.orcamentos : [],
         lancamentos: lancs
       };
     }
@@ -2242,6 +2496,9 @@
       sel.value = somarMesesCompetencia(atual, delta);
       atualizarLabelCompetenciaTop();
       recalcularVisaoCompetencia();
+      renderizarCategoriasDashboard();
+      renderizarOrcamentoDashboard();
+      renderizarGraficoAnual();
       renderizarGraficoCompromissos();
       renderizarPagarEditar();
       renderizarExtratoBancario();
@@ -2257,6 +2514,9 @@
         if (!selComp.value) selComp.value = compAtual();
         atualizarLabelCompetenciaTop();
         recalcularVisaoCompetencia();
+        renderizarCategoriasDashboard();
+        renderizarOrcamentoDashboard();
+        renderizarGraficoAnual();
         renderizarGraficoCompromissos();
         renderizarPagarEditar();
         renderizarExtratoBancario();
@@ -2311,6 +2571,9 @@
       popularSelects();
       recalcularVisaoCompetencia();
       renderizarAlocacaoContas();
+      renderizarCategoriasDashboard();
+      renderizarOrcamentoDashboard();
+      renderizarGraficoAnual();
       renderizarGraficoCompromissos();
       renderizarUltimos5();
       renderizarPagarEditar();
@@ -2357,6 +2620,7 @@
       let saldoReal = somaInicial;
       let aReceberComp = 0;
       let aPagarComp = 0;
+      let totalPassivosPendentes = 0;
       let entradasMes = 0;
       let saidasMes = 0;
 
@@ -2374,16 +2638,24 @@
             if (ehEntrada) entradasMes += val;
             else if (ehSaida) saidasMes += val;
           }
-        } else if (compItem === compAtiva) {
-          if (item.natureza === 'RECEITA' && (item.status === 'A_RECEBER' || item.status === 'PENDENTE')) {
-            aReceberComp += val;
-          } else if (item.natureza !== 'RECEITA' && item.natureza !== 'TRANSFERENCIA' && item.status === 'PENDENTE') {
-            aPagarComp += val;
+        } else {
+          if (item.natureza !== 'RECEITA' && item.natureza !== 'TRANSFERENCIA') {
+            totalPassivosPendentes += val;
+          }
+          if (compItem === compAtiva) {
+            if (item.natureza === 'RECEITA' && (item.status === 'A_RECEBER' || item.status === 'PENDENTE')) {
+              aReceberComp += val;
+            } else if (item.natureza !== 'RECEITA' && item.natureza !== 'TRANSFERENCIA' && item.status === 'PENDENTE') {
+              aPagarComp += val;
+            }
           }
         }
       });
 
       const resultadoMes = entradasMes - saidasMes;
+      const patrimonioReal = saldoReal - totalPassivosPendentes;
+      const taxaEco = entradasMes > 0 ? ((entradasMes - saidasMes) / entradasMes) * 100 : null;
+
       document.getElementById('saldoTotal').textContent = formatarMoeda(saldoReal);
       document.getElementById('fluxoEntradasMes').textContent = formatarMoeda(entradasMes);
       document.getElementById('fluxoSaidasMes').textContent = formatarMoeda(saidasMes);
@@ -2391,9 +2663,31 @@
       resEl.textContent = ocultarValores ? 'R$ •••••' : ((resultadoMes >= 0 ? '+' : '') + formatarMoeda(resultadoMes));
       resEl.className = 'flow-val tabular ' + (resultadoMes >= 0 ? 'val-green' : 'val-red');
 
+      const patEl = document.getElementById('patrimonioReal');
+      if (patEl) {
+        patEl.textContent = formatarMoeda(patrimonioReal);
+        patEl.className = 'flow-val tabular ' + (patrimonioReal >= 0 ? 'val-green' : 'val-red');
+      }
+
       const mesCurto = formatarMesCurto(compAtiva);
       document.getElementById('lblFlowMes1').textContent = mesCurto;
       document.getElementById('lblFlowMes2').textContent = mesCurto;
+      const lblTaxaMes = document.getElementById('lblTaxaMes');
+      if (lblTaxaMes) lblTaxaMes.textContent = mesCurto;
+
+      const taxaEl = document.getElementById('taxaEconomia');
+      if (taxaEl) {
+        if (ocultarValores) {
+          taxaEl.textContent = '••%';
+          taxaEl.className = 'flow-val tabular';
+        } else if (taxaEco === null) {
+          taxaEl.textContent = '—';
+          taxaEl.className = 'flow-val tabular';
+        } else {
+          taxaEl.textContent = `${taxaEco.toFixed(1).replace('.', ',')}%`;
+          taxaEl.className = 'flow-val tabular ' + (taxaEco >= 0 ? 'val-green' : 'val-red');
+        }
+      }
 
       document.getElementById('valorAReceber').textContent = formatarMoeda(aReceberComp);
       document.getElementById('valorAPagarComp').textContent = formatarMoeda(aPagarComp);
@@ -2485,10 +2779,246 @@
       `;
     }
 
+    function selecionarPeriodoCategorias(periodo) {
+      periodoCategoriasDash = periodo === 'ANO' ? 'ANO' : 'MES';
+      const btnMes = document.getElementById('btnCatMes');
+      const btnAno = document.getElementById('btnCatAno');
+      if (btnMes) btnMes.classList.toggle('active', periodoCategoriasDash === 'MES');
+      if (btnAno) btnAno.classList.toggle('active', periodoCategoriasDash === 'ANO');
+      renderizarCategoriasDashboard();
+    }
+
+    function renderizarCategoriasDashboard() {
+      const container = document.getElementById('categoriasDashList');
+      const lblTotal = document.getElementById('lblTotalCatsDash');
+      if (!container) return;
+
+      const compAtiva = document.getElementById('selCompetencia').value || compAtual();
+      const anoAtivo = compAtiva.substring(0, 4);
+
+      const mapa = {};
+      let total = 0;
+
+      (estado.lancamentos || []).forEach(item => {
+        if (item.status !== 'PAGO') return;
+        const ehSaida = item.natureza === 'DESPESA' || item.natureza === 'EMPRESTIMO' || item.natureza === 'PARCELADO';
+        if (!ehSaida) return;
+        const compItem = item.competencia || (item.dataCompetencia || '').substring(0, 7);
+        const dentro = periodoCategoriasDash === 'ANO'
+          ? compItem.startsWith(anoAtivo + '-')
+          : compItem === compAtiva;
+        if (!dentro) return;
+
+        const val = parseValorNumerico(item.valor);
+        if (val <= 0) return;
+        const cat = item.categoria || 'Outras Despesas';
+        mapa[cat] = (mapa[cat] || 0) + val;
+        total += val;
+      });
+
+      const sufixoPeriodo = periodoCategoriasDash === 'ANO' ? `em ${anoAtivo}` : `em ${formatarMesCurto(compAtiva)}`;
+      if (lblTotal) lblTotal.textContent = `${formatarMoeda(total)} pagos ${sufixoPeriodo}`;
+
+      const entries = Object.entries(mapa).sort((a, b) => b[1] - a[1]);
+      if (!entries.length || total <= 0) {
+        container.innerHTML = `<div class="empty-state" style="padding:14px 0;">Nenhuma despesa paga registrada ${sufixoPeriodo}.</div>`;
+        return;
+      }
+
+      const listaExibir = entries.slice(0, 6);
+      if (entries.length > 6) {
+        const resto = entries.slice(6).reduce((s, [, v]) => s + v, 0);
+        listaExibir.push(['Demais categorias', resto]);
+      }
+
+      const cores = ['#0f172a', '#1e3a8a', '#b91c1c', '#b45309', '#047857', '#475569', '#94a3b8'];
+
+      container.innerHTML = `<div class="cat-list">${listaExibir.map(([cat, val], idx) => {
+        const pct = (val / total) * 100;
+        const cor = cores[idx % cores.length];
+        return `
+          <div class="cat-row">
+            <div class="cat-top">
+              <div class="cat-name">
+                <span class="alloc-swatch" style="background:${cor};"></span>
+                <span class="cat-name-text">${escapeHtml(cat)}</span>
+              </div>
+              <div class="cat-vals tabular">
+                <span class="cat-pct">${pct.toFixed(1).replace('.', ',')}%</span>
+                <strong style="color:var(--text);">${formatarMoeda(val)}</strong>
+              </div>
+            </div>
+            <div class="cat-bar-track">
+              <div class="cat-bar-fill" style="width:${Math.max(3, pct).toFixed(1)}%; background:${cor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function selecionarMesGraficoAnual(comp) {
+      document.getElementById('selCompetencia').value = comp;
+      atualizarLabelCompetenciaTop();
+      recalcularVisaoCompetencia();
+      renderizarCategoriasDashboard();
+      renderizarGraficoAnual();
+      renderizarGraficoCompromissos();
+      renderizarPagarEditar();
+      renderizarExtratoBancario();
+    }
+
+    function renderizarGraficoAnual() {
+      const container = document.getElementById('graficoAnual');
+      const lblAno = document.getElementById('lblAnoGrafico');
+      const lblResumo = document.getElementById('lblResumoAnual');
+      if (!container) return;
+
+      const compAtiva = document.getElementById('selCompetencia').value || compAtual();
+      const anoAtivo = compAtiva.substring(0, 4);
+      if (lblAno) lblAno.textContent = anoAtivo;
+
+      const iniciaisMeses = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+      const meses = Array.from({ length: 12 }, (_, idx) => `${anoAtivo}-${String(idx + 1).padStart(2, '0')}`);
+
+      const dadosMes = meses.map(m => ({ comp: m, entradas: 0, saidas: 0 }));
+      let totalEntradasAno = 0;
+      let totalSaidasAno = 0;
+
+      (estado.lancamentos || []).forEach(item => {
+        if (item.status !== 'PAGO') return;
+        const compItem = item.competencia || (item.dataCompetencia || '').substring(0, 7);
+        if (!compItem.startsWith(anoAtivo + '-')) return;
+        const mesNum = parseInt(compItem.substring(5, 7), 10);
+        if (isNaN(mesNum) || mesNum < 1 || mesNum > 12) return;
+
+        const val = parseValorNumerico(item.valor);
+        const ehEntrada = item.natureza === 'RECEITA' || item.natureza === 'CREDITO_EMPRESTIMO';
+        const ehSaida = item.natureza === 'DESPESA' || item.natureza === 'EMPRESTIMO' || item.natureza === 'PARCELADO';
+        if (ehEntrada) {
+          dadosMes[mesNum - 1].entradas += val;
+          totalEntradasAno += val;
+        } else if (ehSaida) {
+          dadosMes[mesNum - 1].saidas += val;
+          totalSaidasAno += val;
+        }
+      });
+
+      const saldoAno = totalEntradasAno - totalSaidasAno;
+      if (lblResumo) {
+        lblResumo.textContent = ocultarValores ? 'R$ •••••' : `Saldo ${(saldoAno >= 0 ? '+' : '') + formatarMoeda(saldoAno)}`;
+      }
+
+      const maxVal = Math.max(...dadosMes.flatMap(d => [d.entradas, d.saidas]), 1);
+      if (totalEntradasAno === 0 && totalSaidasAno === 0) {
+        container.innerHTML = `<div class="empty-state" style="padding:18px 0;">Sem movimentações pagas registradas em ${anoAtivo}.</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="annual-summary-strip">
+          <div class="annual-legend">
+            <span class="legend-dot"><i style="background:var(--green);"></i>Entradas <strong class="tabular val-green">${formatarMoeda(totalEntradasAno)}</strong></span>
+            <span class="legend-dot"><i style="background:var(--red);"></i>Saídas <strong class="tabular val-red">${formatarMoeda(totalSaidasAno)}</strong></span>
+          </div>
+        </div>
+        <div class="annual-bars">
+          ${dadosMes.map((d, idx) => {
+            const hIn = d.entradas > 0 ? Math.max(8, Math.round((d.entradas / maxVal) * 100)) : 2;
+            const hOut = d.saidas > 0 ? Math.max(8, Math.round((d.saidas / maxVal) * 100)) : 2;
+            const ehAtivo = d.comp === compAtiva;
+            const titulo = `${formatarMesAno(d.comp)} — Entradas: ${formatarMoeda(d.entradas)} | Saídas: ${formatarMoeda(d.saidas)}`;
+            return `
+              <button type="button" class="a-col ${ehAtivo ? 'active-month' : ''}" onclick="selecionarMesGraficoAnual('${d.comp}')" title="${escapeHtml(titulo)}">
+                <div class="a-pair">
+                  <div class="a-bar in" style="height:${hIn}%; opacity:${d.entradas > 0 ? '1' : '0.18'};"></div>
+                  <div class="a-bar out" style="height:${hOut}%; opacity:${d.saidas > 0 ? '1' : '0.18'};"></div>
+                </div>
+                <span class="a-lbl">${iniciaisMeses[idx]}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderizarOrcamentoDashboard() {
+      const card = document.getElementById('cardOrcamentoDash');
+      const container = document.getElementById('orcamentoDashList');
+      const lblResumo = document.getElementById('lblResumoOrcDash');
+      const lblMes = document.getElementById('lblOrcMes');
+      if (!card || !container) return;
+
+      const budgets = (estado.orcamentos || []).filter(o =>
+        o && String(o.tipoPadrao || 'DESPESA').toUpperCase() !== 'RECEITA' && parseValorNumerico(o.tetoPrudente) > 0
+      );
+
+      if (!budgets.length) {
+        card.style.display = 'none';
+        return;
+      }
+
+      card.style.display = 'block';
+      const compAtiva = document.getElementById('selCompetencia').value || compAtual();
+      if (lblMes) lblMes.textContent = formatarMesCurto(compAtiva);
+
+      const gastosPorCat = {};
+      (estado.lancamentos || []).forEach(item => {
+        if (item.status !== 'PAGO') return;
+        const ehSaida = item.natureza === 'DESPESA' || item.natureza === 'EMPRESTIMO' || item.natureza === 'PARCELADO';
+        if (!ehSaida) return;
+        const compItem = item.competencia || (item.dataCompetencia || '').substring(0, 7);
+        if (compItem !== compAtiva) return;
+        const cat = item.categoria || 'Outras Despesas';
+        gastosPorCat[cat] = (gastosPorCat[cat] || 0) + parseValorNumerico(item.valor);
+      });
+
+      let somaGasto = 0;
+      let somaTeto = 0;
+
+      const linhas = budgets.map(b => {
+        const gasto = gastosPorCat[b.categoria] || 0;
+        const teto = parseValorNumerico(b.tetoPrudente);
+        somaGasto += gasto;
+        somaTeto += teto;
+        const pct = teto > 0 ? (gasto / teto) * 100 : 0;
+        return { categoria: b.categoria, gasto, teto, pct };
+      }).sort((a, b) => b.pct - a.pct);
+
+      if (lblResumo) {
+        lblResumo.textContent = `${formatarMoeda(somaGasto)} de ${formatarMoeda(somaTeto)}`;
+      }
+
+      container.innerHTML = `<div class="cat-list">${linhas.slice(0, 8).map(l => {
+        const cor = l.pct > 100 ? 'var(--red)' : (l.pct >= 80 ? 'var(--amber)' : 'var(--green)');
+        const pctWidth = Math.min(100, Math.max(l.gasto > 0 ? 3 : 0, l.pct));
+        return `
+          <div class="cat-row">
+            <div class="cat-top">
+              <div class="cat-name">
+                <span class="alloc-swatch" style="background:${cor};"></span>
+                <span class="cat-name-text">${escapeHtml(l.categoria)}</span>
+              </div>
+              <div class="cat-vals tabular">
+                <span class="cat-pct">${l.pct.toFixed(0)}%</span>
+                <strong style="color:${l.pct > 100 ? 'var(--red)' : 'var(--text)'};">${formatarMoeda(l.gasto)}</strong>
+                <span class="cat-pct">/ ${formatarMoeda(l.teto)}</span>
+              </div>
+            </div>
+            <div class="cat-bar-track">
+              <div class="cat-bar-fill" style="width:${pctWidth.toFixed(1)}%; background:${cor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('')}</div>`;
+    }
+
     function irParaMes(comp) {
       document.getElementById('selCompetencia').value = comp;
       atualizarLabelCompetenciaTop();
       recalcularVisaoCompetencia();
+      renderizarCategoriasDashboard();
+      renderizarOrcamentoDashboard();
+      renderizarGraficoAnual();
       renderizarGraficoCompromissos();
       renderizarPagarEditar();
       irParaAba('pagar');
@@ -3437,7 +3967,7 @@
     });
 
     const TITULOS_ABAS = {
-      inicio: 'Visão Geral',
+      inicio: 'Dashboard',
       pagar: 'Pagar e Receber',
       extrato: 'Extrato Bancário',
       contas: 'Contas e Bancos'
