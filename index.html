@@ -720,6 +720,18 @@
       background: var(--red-soft);
     }
 
+    .btn-outline-neutral {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      min-height: 44px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-outline-neutral:hover {
+      background: var(--surface-elevated);
+    }
+
     /* SECTION CARDS */
     .section-card {
       min-width: 0;
@@ -1228,6 +1240,8 @@
 
     .tx-in { background: var(--green-soft); color: var(--green); }
     .tx-out { background: var(--red-soft); color: var(--red); }
+    .tx-transfer { background: var(--accent-soft); color: var(--accent); }
+    .val-accent { color: var(--accent); }
 
     .tx-mid {
       flex: 1;
@@ -1864,6 +1878,7 @@
       <div class="sidebar-actions">
         <button type="button" class="btn-action btn-primary-dark" style="width:100%;" onclick="abrirFormulario('RECEITA')">+ Nova Receita</button>
         <button type="button" class="btn-action btn-outline-red" style="width:100%;" onclick="abrirFormulario('DESPESA')">- Nova Despesa</button>
+        <button type="button" class="btn-action btn-outline-neutral" style="width:100%;" onclick="abrirFormulario('TRANSFERENCIA')">⇄ Transferir contas</button>
       </div>
     </aside>
 
@@ -2006,6 +2021,12 @@
                   Nova Despesa
                 </button>
               </div>
+              <button type="button" class="btn-action btn-outline-neutral" style="width:100%; margin-top:-4px; margin-bottom:14px;" onclick="abrirFormulario('TRANSFERENCIA')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+                </svg>
+                Transferir entre contas
+              </button>
 
               <!-- DISTRIBUIÇÃO POR INSTITUIÇÃO -->
               <div class="section-card">
@@ -2131,7 +2152,10 @@
           <div class="section-card">
             <div class="section-header">
               <h2 class="section-title">Saldos por instituição</h2>
-              <button type="button" class="btn-mini btn-edit" onclick="carregarDados()">Atualizar</button>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn-mini btn-baixa" onclick="abrirFormulario('TRANSFERENCIA')">⇄ Transferir</button>
+                <button type="button" class="btn-mini btn-edit" onclick="carregarDados()">Atualizar</button>
+              </div>
             </div>
             <div id="listaContas"></div>
           </div>
@@ -2165,7 +2189,7 @@
       <form id="formLancamento" onsubmit="enviarLancamento(event)">
         <input type="hidden" id="inpNatureza" value="DESPESA" />
         <input type="hidden" id="inpModoLancamento" value="AVISTA" />
-        <div class="segmented two-cols" role="tablist" aria-label="Modo de lançamento">
+        <div class="segmented two-cols" id="segModoLancamento" role="tablist" aria-label="Modo de lançamento">
           <button type="button" class="seg-btn active" id="btnModoAvista" onclick="definirModoLancamento('AVISTA')">Pago na hora</button>
           <button type="button" class="seg-btn" id="btnModoFuturo" onclick="definirModoLancamento('FUTURO')">Futura / parcelada</button>
         </div>
@@ -2190,13 +2214,17 @@
             <label for="inpStatus">Situação</label>
             <select id="inpStatus"></select>
           </div>
-          <div class="form-group">
+          <div class="form-group" id="grpCategoria">
             <label for="inpCategoria">Categoria</label>
             <select id="inpCategoria"></select>
           </div>
           <div class="form-group">
             <label for="inpConta" id="lblInpConta">Pago com</label>
             <select id="inpConta"></select>
+          </div>
+          <div class="form-group campo-transferencia" style="display:none;">
+            <label for="inpContaDestino">Conta de destino</label>
+            <select id="inpContaDestino"></select>
           </div>
           <div class="form-group campo-futuro">
             <label for="inpTipoCusto">Tipo de custo</label>
@@ -2688,8 +2716,9 @@
         ? contasReais.map(c => c.nome)
         : ['Banco Inter', 'Bradesco', 'Banco do Brasil', 'Mercado Pago', 'Dinheiro em Espécie', 'Reserva / Investimentos'];
 
-      ['inpConta', 'editConta'].forEach(id => {
+      ['inpConta', 'inpContaDestino', 'editConta'].forEach(id => {
         const el = document.getElementById(id);
+        if (!el) return;
         const atual = el.value;
         el.innerHTML = contas.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
         if (atual && contas.includes(atual)) el.value = atual;
@@ -3195,8 +3224,11 @@
       renderizarExtratoBancario();
     }
 
-    function iconeMovimento(ehEntrada) {
-      if (ehEntrada) {
+    function iconeMovimento(tipo) {
+      if (tipo === 'TRANSFERENCIA') {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>`;
+      }
+      if (tipo === true || tipo === 'ENTRADA') {
         return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>`;
       }
       return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17M17 17H7V7"/></svg>`;
@@ -3210,7 +3242,7 @@
       const lista = (estado.lancamentos || []).filter(item => {
         const matchBanco = bancoFiltro === 'TODAS' || item.contaOrigem === bancoFiltro || item.contaDestino === bancoFiltro;
         if (!matchBanco) return false;
-        if (termo && !`${item.descricao} ${item.categoria} ${item.contaOrigem}`.toLowerCase().includes(termo)) return false;
+        if (termo && !`${item.descricao} ${item.categoria} ${item.contaOrigem} ${item.contaDestino || ''}`.toLowerCase().includes(termo)) return false;
         if (statusFiltro === 'CAIXA') return item.status === 'PAGO';
         if (statusFiltro === 'PENDENTES') return item.status !== 'PAGO';
         return true;
@@ -3246,6 +3278,13 @@
         const txs = porDia[dia];
         const movDia = txs.reduce((acc, t) => {
           const v = parseValorNumerico(t.valor);
+          if (t.natureza === 'TRANSFERENCIA') {
+            if (bancoFiltro !== 'TODAS') {
+              if (t.contaDestino === bancoFiltro && t.contaOrigem !== bancoFiltro) return acc + v;
+              if (t.contaOrigem === bancoFiltro && t.contaDestino !== bancoFiltro) return acc - v;
+            }
+            return acc;
+          }
           return acc + (t.natureza === 'RECEITA' || t.natureza === 'CREDITO_EMPRESTIMO' ? v : -v);
         }, 0);
 
@@ -3258,19 +3297,27 @@
               </span>
             </div>
             ${txs.map(t => {
-              const ehEntrada = t.natureza === 'RECEITA' || t.natureza === 'CREDITO_EMPRESTIMO';
+              const ehTransf = t.natureza === 'TRANSFERENCIA';
+              const ehEntrada = t.natureza === 'RECEITA' || t.natureza === 'CREDITO_EMPRESTIMO' || (ehTransf && bancoFiltro !== 'TODAS' && t.contaDestino === bancoFiltro);
               const ehPago = t.status === 'PAGO';
-              const statusTxt = ehPago ? 'Liquidado' : (t.natureza === 'RECEITA' ? 'A receber' : 'A pagar');
+              const statusTxt = ehTransf ? 'Transferência' : (ehPago ? 'Liquidado' : (t.natureza === 'RECEITA' ? 'A receber' : 'A pagar'));
+              const iconeCls = ehTransf && bancoFiltro === 'TODAS' ? 'tx-transfer' : (ehEntrada ? 'tx-in' : 'tx-out');
+              const iconeTipo = ehTransf && bancoFiltro === 'TODAS' ? 'TRANSFERENCIA' : ehEntrada;
+              const valCls = ehTransf && bancoFiltro === 'TODAS' ? 'val-accent' : (ehEntrada ? 'val-green' : 'val-red');
+              const sinal = ehTransf && bancoFiltro === 'TODAS' ? '⇄ ' : (ehEntrada ? '+' : '-');
+              const metaSub = ehTransf
+                ? `${escapeHtml(t.contaOrigem)} → ${escapeHtml(t.contaDestino || 'Destino')} · ${formatarMesAno(t.competencia)}`
+                : `${escapeHtml(t.contaOrigem)} · ${escapeHtml(t.categoria)} · ${formatarMesAno(t.competencia)}`;
               return `
                 <div class="tx-row" onclick="abrirModalEditar('${escapeHtml(t.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalEditar('${escapeHtml(t.id)}');}" role="button" tabindex="0">
-                  <div class="tx-icon ${ehEntrada ? 'tx-in' : 'tx-out'}">${iconeMovimento(ehEntrada)}</div>
+                  <div class="tx-icon ${iconeCls}">${iconeMovimento(iconeTipo)}</div>
                   <div class="tx-mid">
                     <div class="tx-desc">${escapeHtml(t.descricao)}</div>
-                    <div class="tx-meta">${escapeHtml(t.contaOrigem)} · ${escapeHtml(t.categoria)} · ${formatarMesAno(t.competencia)}</div>
+                    <div class="tx-meta">${metaSub}</div>
                   </div>
                   <div class="tx-end">
-                    <span class="tx-amt tabular ${ehEntrada ? 'val-green' : 'val-red'}">
-                      ${ehEntrada ? '+' : '-'}${formatarMoeda(t.valor)}
+                    <span class="tx-amt tabular ${valCls}">
+                      ${sinal}${formatarMoeda(t.valor)}
                     </span>
                     <span class="tx-status ${ehPago ? 'paid' : 'pend'}">${statusTxt}</span>
                   </div>
@@ -3294,13 +3341,14 @@
       ];
       lista.forEach(t => {
         const dt = t.status === 'PAGO' ? (t.dataCaixa || t.dataVencimento) : t.dataVencimento;
+        const contaStr = t.natureza === 'TRANSFERENCIA' && t.contaDestino ? `${t.contaOrigem} -> ${t.contaDestino}` : t.contaOrigem;
         linhas.push([
           formatarDataBR(dt),
           t.competencia,
           t.natureza,
           t.categoria,
           t.descricao,
-          t.contaOrigem,
+          contaStr,
           Number(t.valor || 0).toFixed(2).replace('.', ','),
           t.status
         ].map(esc).join(';'));
@@ -3325,18 +3373,26 @@
         return;
       }
       container.innerHTML = ultimos.map(t => {
+        const ehTransf = t.natureza === 'TRANSFERENCIA';
         const ehEntrada = t.natureza === 'RECEITA' || t.natureza === 'CREDITO_EMPRESTIMO';
         const ehPago = t.status === 'PAGO';
-        const statusTxt = ehPago ? 'Liquidado' : (t.natureza === 'RECEITA' ? 'A receber' : 'A pagar');
+        const statusTxt = ehTransf ? 'Transferência' : (ehPago ? 'Liquidado' : (t.natureza === 'RECEITA' ? 'A receber' : 'A pagar'));
+        const iconeCls = ehTransf ? 'tx-transfer' : (ehEntrada ? 'tx-in' : 'tx-out');
+        const iconeTipo = ehTransf ? 'TRANSFERENCIA' : ehEntrada;
+        const valCls = ehTransf ? 'val-accent' : (ehEntrada ? 'val-green' : 'val-red');
+        const sinal = ehTransf ? '⇄ ' : (ehEntrada ? '+' : '-');
+        const metaSub = ehTransf
+          ? `${escapeHtml(t.contaOrigem)} → ${escapeHtml(t.contaDestino || 'Destino')} · ${formatarMesAno(t.competencia)}`
+          : `${escapeHtml(t.contaOrigem)} · ${formatarMesAno(t.competencia)}`;
         return `
           <div class="tx-row" onclick="abrirModalEditar('${escapeHtml(t.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirModalEditar('${escapeHtml(t.id)}');}" role="button" tabindex="0">
-            <div class="tx-icon ${ehEntrada ? 'tx-in' : 'tx-out'}">${iconeMovimento(ehEntrada)}</div>
+            <div class="tx-icon ${iconeCls}">${iconeMovimento(iconeTipo)}</div>
             <div class="tx-mid">
               <div class="tx-desc">${escapeHtml(t.descricao)}</div>
-              <div class="tx-meta">${escapeHtml(t.contaOrigem)} · ${formatarMesAno(t.competencia)}</div>
+              <div class="tx-meta">${metaSub}</div>
             </div>
             <div class="tx-end">
-              <span class="tx-amt tabular ${ehEntrada ? 'val-green' : 'val-red'}">${ehEntrada ? '+' : '-'}${formatarMoeda(t.valor)}</span>
+              <span class="tx-amt tabular ${valCls}">${sinal}${formatarMoeda(t.valor)}</span>
               <span class="tx-status ${ehPago ? 'paid' : 'pend'}">${statusTxt}</span>
             </div>
           </div>
@@ -3500,9 +3556,51 @@
       enviandoLancamento = false;
       document.getElementById('formLancamento').reset();
       document.getElementById('inpNatureza').value = natureza;
-      document.getElementById('tituloForm').textContent = natureza === 'RECEITA' ? 'Nova receita' : 'Nova despesa';
       document.getElementById('inpCompetencia').value = document.getElementById('selCompetencia').value || compAtual();
       document.getElementById('inpVencimento').value = hojeISO();
+
+      const segModo = document.getElementById('segModoLancamento');
+      const grpCat = document.getElementById('grpCategoria');
+      const camposTransf = document.querySelectorAll('#formLancamento .campo-transferencia');
+      const inpDesc = document.getElementById('inpDescricao');
+      const btnSalvar = document.getElementById('btnSalvar');
+
+      popularSelects();
+      document.getElementById('inpParcelas').value = 1;
+
+      if (natureza === 'TRANSFERENCIA') {
+        document.getElementById('tituloForm').textContent = 'Transferência entre contas';
+        if (segModo) segModo.style.display = 'none';
+        if (grpCat) grpCat.style.display = 'none';
+        camposTransf.forEach(el => { el.style.display = 'block'; });
+        document.querySelectorAll('#formLancamento .campo-futuro').forEach(el => { el.style.display = 'none'; });
+        document.getElementById('inpModoLancamento').value = 'AVISTA';
+        document.getElementById('lblInpVencimento').textContent = 'Data';
+        document.getElementById('lblInpConta').textContent = 'Conta de origem';
+        document.getElementById('inpCompetencia').required = false;
+        document.getElementById('parcelasHint').style.display = 'none';
+        inpDesc.required = false;
+        inpDesc.placeholder = 'Ex: Pix entre bancos, reserva, saque... (opcional)';
+
+        const selOrig = document.getElementById('inpConta');
+        const selDest = document.getElementById('inpContaDestino');
+        if (selOrig && selDest && selDest.options.length > 1 && selDest.value === selOrig.value) {
+          selDest.selectedIndex = selOrig.selectedIndex === 0 ? 1 : 0;
+        }
+
+        btnSalvar.disabled = false;
+        btnSalvar.textContent = 'Confirmar transferência';
+        document.getElementById('boxFormulario').classList.add('ativo');
+        atualizarBodyScrollLock();
+        setTimeout(() => document.getElementById('inpValor').focus(), 140);
+        return;
+      }
+
+      document.getElementById('tituloForm').textContent = natureza === 'RECEITA' ? 'Nova receita' : 'Nova despesa';
+      if (segModo) segModo.style.display = 'grid';
+      if (grpCat) grpCat.style.display = 'block';
+      camposTransf.forEach(el => { el.style.display = 'none'; });
+      inpDesc.required = true;
 
       const selStatus = document.getElementById('inpStatus');
       if (natureza === 'RECEITA') {
@@ -3522,11 +3620,8 @@
         ? (Array.isArray(catsObj.receita) && catsObj.receita.length ? catsObj.receita : DEFAULT_CATEGORIAS.receita)
         : (Array.isArray(catsObj.despesa) && catsObj.despesa.length ? catsObj.despesa : DEFAULT_CATEGORIAS.despesa);
       document.getElementById('inpCategoria').innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      popularSelects();
-      document.getElementById('inpParcelas').value = 1;
       definirModoLancamento(modoInicial);
 
-      const btnSalvar = document.getElementById('btnSalvar');
       btnSalvar.disabled = false;
       btnSalvar.textContent = 'Salvar lançamento';
 
@@ -3587,6 +3682,7 @@
       status,
       categoria,
       contaOrigem,
+      contaDestino,
       tipoCusto,
       totalParcelas
     }) {
@@ -3602,6 +3698,7 @@
         status: status || 'PENDENTE',
         categoria: categoria || 'Outras Despesas',
         contaOrigem: contaOrigem || 'Banco Inter',
+        contaDestino: contaDestino || '',
         tipoCusto: tipoCusto === 'FIXO' ? 'FIXO' : 'VARIAVEL',
         totalParcelas: Math.max(1, Number(totalParcelas || 1))
       };
@@ -3653,9 +3750,15 @@
       e.preventDefault();
       if (enviandoLancamento || !podeSubmeterSheet()) return;
 
-      const modoLancamento = document.getElementById('inpModoLancamento').value || 'AVISTA';
       const natureza = document.getElementById('inpNatureza').value;
-      const descricao = document.getElementById('inpDescricao').value.trim();
+      const ehTransf = natureza === 'TRANSFERENCIA';
+      const modoLancamento = ehTransf ? 'AVISTA' : (document.getElementById('inpModoLancamento').value || 'AVISTA');
+      const contaOrigem = document.getElementById('inpConta').value;
+      const contaDestino = ehTransf ? document.getElementById('inpContaDestino').value : '';
+      let descricao = document.getElementById('inpDescricao').value.trim();
+      if (ehTransf && !descricao) {
+        descricao = `Transferência (${contaOrigem} → ${contaDestino})`;
+      }
       const valorTotal = parseFloat(document.getElementById('inpValor').value);
       const vencimentoBase = document.getElementById('inpVencimento').value || hojeISO();
       const competenciaBase = modoLancamento === 'AVISTA'
@@ -3663,19 +3766,23 @@
         : (document.getElementById('inpCompetencia').value || vencimentoBase.substring(0, 7) || compAtual());
       const statusBase = modoLancamento === 'AVISTA' ? 'PAGO' : document.getElementById('inpStatus').value;
       const dataCaixaAvista = modoLancamento === 'AVISTA' ? vencimentoBase : hojeISO();
-      const categoria = document.getElementById('inpCategoria').value;
-      const contaOrigem = document.getElementById('inpConta').value;
+      const categoria = ehTransf ? 'Transferência entre contas' : document.getElementById('inpCategoria').value;
       const tipoCusto = modoLancamento === 'AVISTA' ? 'VARIAVEL' : document.getElementById('inpTipoCusto').value;
       const totalParcelas = modoLancamento === 'AVISTA'
         ? 1
         : Math.max(1, Math.min(60, parseInt(document.getElementById('inpParcelas').value || '1', 10)));
+
+      if (ehTransf && contaOrigem === contaDestino) {
+        mostrarToast('Escolha contas diferentes para origem e destino.');
+        return;
+      }
 
       if (!descricao || !Number.isFinite(valorTotal) || valorTotal <= 0) {
         mostrarToast('Preencha descrição e valor válido.');
         return;
       }
 
-      const fingerprint = `${natureza}|${descricao.toLowerCase()}|${valorTotal.toFixed(2)}|${competenciaBase}|${vencimentoBase}|${contaOrigem}|${totalParcelas}`;
+      const fingerprint = `${natureza}|${descricao.toLowerCase()}|${valorTotal.toFixed(2)}|${competenciaBase}|${vencimentoBase}|${contaOrigem}|${contaDestino}|${totalParcelas}`;
       if (verificarDuplicidadeRecente(fingerprint)) {
         mostrarToast('Lançamento já enviado há instantes. Duplicidade bloqueada.');
         return;
@@ -3704,6 +3811,7 @@
             status: statusBase,
             categoria,
             contaOrigem,
+            contaDestino,
             tipoCusto,
             totalParcelas
           });
